@@ -1,13 +1,19 @@
-import { defineConfig } from 'vite'
-import uni from '@dcloudio/vite-plugin-uni'
-import tailwindcss from 'tailwindcss'
-import autoprefixer from 'autoprefixer'
+// tailwind.config.ts
+import type { Config } from 'tailwindcss'
 
-export default defineConfig({
-  plugins: [uni()],
-  css: {
-    postcss: {
-      plugins: [tailwindcss(), autoprefixer()],
-    },
+const config: Config = {
+  content: [
+    'C:/Users/LJH/Documents/QErrorBay/front/App.vue',
+    'C:/Users/LJH/Documents/QErrorBay/front/pages/**/*.{vue,uvue}',
+    'C:/Users/LJH/Documents/QErrorBay/front/components/**/*.{vue,uvue}',
+  ],
+  corePlugins: {
+    preflight: false,
   },
-})
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+export default config

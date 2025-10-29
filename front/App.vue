@@ -1,25 +1,20 @@
 <template>
-  <router-view />
+	<Person/>
 </template>
 
-<script>
-export default {
-  onLaunch() { console.log('App Launch') },
-  onShow()  { console.log('App Show') },
-  onHide()  { console.log('App Hide') },
-}
+<script lang="ts">
+	  import Person from './pages/index/index.vue'
+	    export default {
+	      name:'App', //组件名
+	      components:{Person} //注册组件
+	    }
+	
+	
 </script>
 
 <style>
-/* Tailwind 入口 */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* 测试：整屏背景变绿 */
-@layer base {
-  page {
-    @apply bg-green-400;
-  }
-}
+	/* Tailwind 入口 */
+	@tailwind base;
+	@tailwind components;
+	@tailwind utilities;
 </style>

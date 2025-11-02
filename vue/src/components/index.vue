@@ -1,4 +1,3 @@
-
 <template>
   <div class="h-screen flex flex-col bg-gray-50">
     <!-- 顶部标题 -->
@@ -15,6 +14,29 @@
     <!-- 中间占位 -->
     <main class="flex-1 p-4">
       <!-- 以后想放啥就放啥 -->
+
+      <div class="flex h-screen bg-gray-50">
+        <!-- 1. 左侧目录条 -->
+        <aside class="w-60 bg-gray-100 flex flex-col items-center py-4 space-y-4 shadow">
+          <!-- 单个图标按钮 -->
+          <button
+            v-for="(item, idx) in menuList"
+            :key="idx"
+            class="w-12 h-12 rounded-lg hover:bg-white hover:shadow flex flex-col items-center justify-center text-gray-600 hover:text-blue-600 transition"
+            :class="{ 'bg-white shadow text-blue-600': active === idx }"
+            @click="active = idx"
+          >
+            <span class="text-xl mb-1">{{ item.icon }}</span>
+            <span class="text-xs">{{ item.label }}</span>
+          </button>
+        </aside>
+
+        <!-- 2. 右侧主内容区（先空着） -->
+        <main class="flex-1 p-6">
+        <kimiinput/>
+
+        </main>
+      </div>
     </main>
 
     <!-- 底部导航 -->
@@ -37,4 +59,20 @@
 
 <script setup lang="ts">
 // 空脚本，后面再写逻辑
+import { ref } from "vue";
+import kimiinput from "./kimiinput.vue";
+
+
+const active = ref(0); // 默认高亮第一项
+
+const menuList = ref([
+  { icon: "💬", label: "会话" },
+  { icon: "📄", label: "PPT" },
+  { icon: "🔍", label: "学术" },
+  { icon: "📚", label: "历史" },
+  { icon: "🎯", label: "推荐" },
+  { icon: "📱", label: "应用" },
+  { icon: "📊", label: "数据" },
+  { icon: "💡", label: "灵感" },
+]);
 </script>

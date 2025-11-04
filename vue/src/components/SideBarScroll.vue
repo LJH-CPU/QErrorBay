@@ -1,6 +1,6 @@
 <!-- SideBarScroll.vue -->
 <template>
-  <div class="flex h-screen bg-gray-50 " >
+  <div class="flex h-screen bg-gray-50 rounded-2xl">
     <!-- 1. 左侧目录 -->
     <aside class="w-56 bg-white shadow flex flex-col">
       <!-- 标题（可选） -->

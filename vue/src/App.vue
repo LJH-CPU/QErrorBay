@@ -1,12 +1,11 @@
 <template>
-  <index />
+  <Home/>
 </template>
 
 <script lang="ts">
-import index from "./components/index.vue";
-
+import Home from './components/Home.vue';
 export default {
   name: "App", //组件名
-  components: { index  }, //注册组件
+  components: { Home  }, //注册组件
 };
 </script>

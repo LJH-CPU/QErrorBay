@@ -27,8 +27,8 @@
 
 <script setup lang="ts">
 // 空脚本，后面再写逻辑
-import PageHead from "./PageHead.vue";
-import PageTabber from "./pageTabber.vue";
-import SearchBox from "./SearchBox.vue";
-import SideBarScroll from "./SideBarScroll.vue";
+import PageHead from "@/components/PageHead.vue";
+import PageTabber from "@/components/pageTabber.vue";
+import SearchBox from "@/components/SearchBox.vue";
+import SideBarScroll from "@/components/SideBarScroll.vue";
 </script>

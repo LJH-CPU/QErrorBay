@@ -11,6 +11,7 @@
         <!-- <DirectoryEntry /> -->
         <SideBarScroll/>
 
+
         <!-- 2. 右侧主内容区（先空着） -->
         <main class="flex-1 p-6">
           <div class="h-screen flex justify-center items-center">
@@ -27,8 +28,10 @@
 
 <script setup lang="ts">
 // 空脚本，后面再写逻辑
+// import ErrorCard from "@/components/errorCard.vue";
 import PageHead from "@/components/PageHead.vue";
 import PageTabber from "@/components/pageTabber.vue";
 import SearchBox from "@/components/SearchBox.vue";
 import SideBarScroll from "@/components/SideBarScroll.vue";
+
 </script>

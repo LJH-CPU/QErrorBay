@@ -1,6 +1,5 @@
 <template>
   <div class="h-screen flex flex-col bg-gray-50">
-  <PageHead/>
 
     <!-- 中间占位 -->
     <main class="flex-1 p-4">
@@ -21,16 +20,12 @@
       </div>
     </main>
 
-    <!-- 底部导航 -->
-    <PageTabber/>
   </div>
 </template>
 
 <script setup lang="ts">
 // 空脚本，后面再写逻辑
 // import ErrorCard from "@/components/errorCard.vue";
-import PageHead from "@/components/PageHead.vue";
-import PageTabber from "@/components/pageTabber.vue";
 import SearchBox from "@/components/SearchBox.vue";
 import SideBarScroll from "@/components/SideBarScroll.vue";
 

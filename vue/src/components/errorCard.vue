@@ -5,7 +5,7 @@
       <li
         v-for="item in list"
         :key="item.id"
-        class="flex flex-none h-40 overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg"
+        class="flex flex-none h-30 overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg"
       >
         <!-- 图片（固定宽，高自适应） -->
         <img

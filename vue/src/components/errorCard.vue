@@ -1,92 +1,64 @@
-<!-- InfoCard.vue -->
 <template>
-  <!-- 长方形卡片 -->
-  <div
-    class="w-full max-w-2xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition cursor-pointer"
-    @click="showDetail = true"
-  >
-    <div class="flex gap-4 p-4">
-      <!-- 图片 -->
-      <img
-        :src="info.image"
-        alt="cover"
-        class="w-32 h-24 object-cover rounded-lg flex-shrink-0"
-      />
+  <section class="w-screen flex-none h-screen overflow-y-auto bg-white shadow-inner">
+    <!-- 纵向列表 -->
+    <ul class="flex flex-col gap-6">
+      <li
+        v-for="item in list"
+        :key="item.id"
+        class="flex flex-none h-40 overflow-hidden rounded-xl bg-white shadow-md transition hover:shadow-lg"
+      >
+        <!-- 图片（固定宽，高自适应） -->
+        <img
+          v-if="item.img"
+          :src="item.img"
+          :alt="item.title"
+          class="w-48 flex-none object-cover"
+        />
 
-      <div class="flex-1 flex flex-col justify-between">
-        <!-- 简介 -->
-        <p class="text-sm text-gray-700 dark:text-gray-200 line-clamp-2">
-          {{ info.brief }}
-        </p>
-
-        <!-- 底部元信息 -->
-        <div class="flex items-center justify-between mt-2 text-xs text-gray-500 dark:text-gray-400">
-          <span>知识点：{{ info.knowledge }}</span>
-          <span>次数：{{ info.count }}</span>
+        <!-- 内容区 -->
+        <div class="flex flex-none flex-col justify-between p-5">
+          <div>
+            <h3 class="text-xl font-semibold text-gray-900">
+              {{ item.title }}
+            </h3>
+            <p class="mt-2 text-sm text-gray-600">
+              {{ item.desc }}
+            </p>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 详情弹窗（用 ElementPlus 举例，可替换） -->
-  <el-dialog
-    v-model="showDetail"
-    title="详细信息"
-    width="600px"
-    top="5vh"
-    :lock-scroll="false"
-  >
-    <div class="space-y-4">
-      <img :src="info.image" alt="cover" class="w-full h-48 object-cover rounded" />
-      <div>
-        <h3 class="font-semibold mb-1 text-gray-800 dark:text-gray-100">简介</h3>
-        <p class="text-sm text-gray-600 dark:text-gray-300">{{ info.brief }}</p>
-      </div>
-      <div>
-        <h3 class="font-semibold mb-1 text-gray-800 dark:text-gray-100">知识点</h3>
-        <p class="text-sm text-gray-600 dark:text-gray-300">{{ info.knowledge }}</p>
-      </div>
-      <div>
-        <h3 class="font-semibold mb-1 text-gray-800 dark:text-gray-100">次数</h3>
-        <p class="text-sm text-gray-600 dark:text-gray-300">{{ info.count }}</p>
-      </div>
-    </div>
+        <!-- 标签 -->
+        <div v-if="item.tags?.length" class="mt-3 flex flex-none flex-wrap gap-2">
+          <span
+            v-for="tag in item.tags"
+            :key="tag"
+            class="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700"
+          >
+            {{ tag }}
+          </span>
+        </div>
 
-    <template #footer>
-      <span class="dialog-footer">
-        <el-button @click="showDetail = false">关闭</el-button>
-      </span>
-    </template>
-  </el-dialog>
+        <!-- 底部插槽 / 链接 -->
+        <div class="mt-4">
+          <slot name="footer" :item="item">
+            <!-- 去掉 v-if，按钮常驻 -->
+            <a
+              :href="item.link || 'javascript:;'"
+              @click="item.link || $emit('showDetail', item)"
+              class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              查看详情
+            </a>
+          </slot>
+        </div>
+      </li>
+    </ul>
+  </section>
 </template>
-
 <script setup lang="ts">
-import { ref } from 'vue'
-import type { PropType } from 'vue'
+import type { CardItem } from "@/types";
 
-export interface InfoData {
-  image: string
-  brief: string
-  knowledge: string
-  count: number | string
-}
-
-defineProps({
-  info: {
-    type: Object as PropType<InfoData>,
-    required: true
-  }
-})
-
-const showDetail = ref(false)
+defineProps<{
+  list: CardItem[];
+}>();
 </script>
-
-<style scoped>
-/* 控制简介两行溢出显示省略号 */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-</style>

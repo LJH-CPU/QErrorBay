@@ -1,3 +1,4 @@
+<!-- 错题库功能区的界面 -->
 <template>
   <div>
     <aside class="w-40 h-screen bg-gray-100 flex flex-col items-center py-4 space-y-4 shadow">

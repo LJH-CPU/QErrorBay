@@ -4,6 +4,7 @@ export interface CardItem {
   title: string;
   desc: string;
   img?: string;
+  
   tags?: string[];
   link?: string;
 }

@@ -23,7 +23,7 @@ const mockList: CardItem[] = [
   },
   {
     id: 2,
-    title: "明建超是个服务",
+    title: "明建超是个废物",
     desc: " Vue DevTools: Open http://localhost:5173/__devtools__123456789 ",
     tags: ["数学", "语文"],
 

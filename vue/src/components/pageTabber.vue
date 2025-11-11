@@ -1,5 +1,7 @@
 <template>
-  <nav class="grid grid-cols-4 bg-white border-t border-gray-200 text-xs text-gray-500">
+  <nav
+    class="fixed bottom-0 left-0 right-0 z-50 grid grid-cols-4 bg-white border-t border-gray-200 text-xs text-gray-500"
+  >
     <router-link
       to="/"
       class="p-3 text-center hover:bg-gray-100 transition-colors duration-200 flex flex-col items-center"
@@ -39,9 +41,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { defineComponent } from "vue";
 
 export default defineComponent({
-  name: 'PageTabber'
-})
+  name: "PageTabber",
+});
 </script>

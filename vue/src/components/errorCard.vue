@@ -121,7 +121,7 @@ const props = defineProps<{
   list: CardItem[];
 }>();
 
-const emit = defineEmits<{ (e: "showDetail", item: CardItem): void }>();
+// const emit = defineEmits<{ (e: "showDetail", item: CardItem): void }>();
 
 /* 1. 分页状态 */
 const pageSize = ref(10); // 每页条数

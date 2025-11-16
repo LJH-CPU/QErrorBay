@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import StatisticsCard from "@/components/statisticsCard.vue";
-import StatisticsHead from "@/components/statisticsHead.vue";
+import StatisticsTest from "@/components/statisticsTest.vue";
 </script>
 
 <template>
@@ -13,5 +13,5 @@ import StatisticsHead from "@/components/statisticsHead.vue";
       <StatisticsCard />
     </div>
   </div> -->
-   <StatisticsHead />
+   <StatisticsTest />
 </template>

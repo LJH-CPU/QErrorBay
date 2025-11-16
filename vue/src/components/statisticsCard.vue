@@ -1,44 +1,183 @@
 <template>
   <!-- 横向长方形卡片 -->
-  <div
-    class="w-full mx-auto bg-white rounded-xl shadow-md p-4 flex items-center justify-between gap-6"
-  >
-    <!-- 1. 左侧标题 -->
-    <h3 class="text-lg font-semibold text-gray-800 whitespace-nowrap">过去 30 天</h3>
 
-    <!-- 2. 中间数据区（横向三列） -->
-    <div class="flex-1 grid grid-cols-3 gap-6">
-      <!-- 订阅者总数 -->
-      <div class="flex items-center space-x-3">
-        <span class="w-1 h-6 bg-blue-500 rounded-full"></span>
-        <div>
-          <p class="text-sm text-gray-500">订阅者总数</p>
-          <p class="text-xl font-bold text-gray-900">71,897</p>
+  <div class="grid grid-cols-3 gap-6 mb-6">
+    <!-- 第一个卡片 -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold mb-2">活动收入</h2>
+      <p class="text-2xl font-bold mb-2">¥3,265.63</p>
+      <div class="flex items-center">
+        <div class="w-16 h-16 mr-4">
+          <svg class="w-16 h-16" viewBox="0 0 100 100">
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#facc15"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="150.72"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#3b82f6"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="200.96"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#ef4444"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="226.08"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#22c55e"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="243.648"
+            />
+          </svg>
         </div>
-      </div>
-
-      <!-- 平均打开率 -->
-      <div class="flex items-center space-x-3">
-        <span class="w-1 h-6 bg-green-500 rounded-full"></span>
-        <div>
-          <p class="text-sm text-gray-500">平均打开率</p>
-          <p class="text-xl font-bold text-gray-900">58.16%</p>
-        </div>
-      </div>
-
-      <!-- 平均点击率 -->
-      <div class="flex items-center space-x-3">
-        <span class="w-1 h-6 bg-purple-500 rounded-full"></span>
-        <div>
-          <p class="text-sm text-gray-500">平均点击率</p>
-          <p class="text-xl font-bold text-gray-900">24.57%</p>
+        <div class="text-sm">
+          <p class="text-red-500"><span class="text-xs">●</span> 送花</p>
+          <p class="text-blue-500"><span class="text-xs">●</span> 保险</p>
+          <p class="text-red-500"><span class="text-xs">●</span> 送卡</p>
+          <p class="text-blue-500"><span class="text-xs">●</span> 鱼油</p>
         </div>
       </div>
     </div>
 
-    <!-- 3. 右侧查看全部 -->
-    <a href="#" class="text-sm text-blue-600 hover:underline self-center whitespace-nowrap">
-      查看全部
-    </a>
+    <!-- 第二个卡片 -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold mb-2">运营成本</h2>
+      <p class="text-2xl font-bold mb-2">¥1,455.5</p>
+      <div class="flex items-center">
+        <div class="w-16 h-16 mr-4">
+          <svg class="w-16 h-16" viewBox="0 0 100 100">
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#ef4444"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="100.48"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#3b82f6"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="150.72"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#facc15"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="200.96"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#22c55e"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="226.08"
+            />
+          </svg>
+        </div>
+        <div class="text-sm">
+          <p class="text-red-500"><span class="text-xs">●</span> 送花</p>
+          <p class="text-blue-500"><span class="text-xs">●</span> 保险</p>
+          <p class="text-red-500"><span class="text-xs">●</span> 送卡</p>
+          <p class="text-blue-500"><span class="text-xs">●</span> 鱼油</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第三个卡片 -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold mb-2">收入分布</h2>
+      <p class="text-2xl font-bold mb-2">¥851.26</p>
+      <div class="flex items-center">
+        <div class="w-16 h-16 mr-4">
+          <svg class="w-16 h-16" viewBox="0 0 100 100">
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#ef4444"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="50.24"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#3b82f6"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="100.48"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#facc15"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="150.72"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke="#22c55e"
+              stroke-width="8"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="200.96"
+            />
+          </svg>
+        </div>
+        <div class="text-sm">
+          <p class="text-red-500"><span class="text-xs">●</span> 送花</p>
+          <p class="text-blue-500"><span class="text-xs">●</span> 保险</p>
+          <p class="text-red-500"><span class="text-xs">●</span> 送卡</p>
+          <p class="text-blue-500"><span class="text-xs">●</span> 鱼油</p>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
+
+<script setup lang="ts">
+
+</script>

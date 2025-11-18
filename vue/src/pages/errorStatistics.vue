@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import StatisticsCard from "@/components/statisticsCard.vue";
+// import StatisticsCard from "@/components/statisticsCard.vue";
 import StatisticsTest from "@/components/statisticsTest.vue";
 </script>
 

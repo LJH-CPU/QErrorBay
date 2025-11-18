@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-gray-100 p-4">
+  <div class="bg-gray-100 p-3">
     <!-- 时间栏 -->
     <StatisticsHead />
 
@@ -26,61 +26,12 @@
 
     <!-- 历史趋势卡片 -->
     <div class="bg-white p-4 rounded shadow col-span-3">
-      <h2 class="text-lg font-semibold mb-4">历史趋势</h2>
-      <div class="w-full h-64 relative">
-        <svg class="w-full h-full" viewBox="0 0 100 40">
-          <!-- 盈利趋势 -->
-          <path d="M0,30 C10,20 20,25 30,20 C40,15 50,20 60,25 C70,30 80,25 90,30 C100,35 110,30 120,30"
-            stroke="#3b82f6" stroke-width="2" fill="url(#profitGradient)" />
-          <!-- 销售趋势 -->
-          <path d="M0,10 C10,20 20,15 30,20 C40,25 50,20 60,25 C70,30 80,25 90,30 C100,35 110,30 120,30"
-            stroke="#ec4899" stroke-width="2" fill="url(#salesGradient)" />
-          <!-- 坐标轴 -->
-          <line x1="0" y1="0" x2="0" y2="40" stroke="gray" stroke-width="1" />
-          <line x1="0" y1="10" x2="120" y2="10" stroke="gray" stroke-width="1" stroke-dasharray="2,2" />
-          <line x1="0" y1="20" x2="120" y2="20" stroke="gray" stroke-width="1" stroke-dasharray="2,2" />
-          <line x1="0" y1="30" x2="120" y2="30" stroke="gray" stroke-width="1" stroke-dasharray="2,2" />
-          <line x1="0" y1="40" x2="120" y2="40" stroke="gray" stroke-width="1" />
-          <line x1="30" y1="0" x2="30" y2="40" stroke="gray" stroke-width="1" stroke-dasharray="2,2" />
-          <line x1="60" y1="0" x2="60" y2="40" stroke="gray" stroke-width="1" stroke-dasharray="2,2" />
-          <line x1="90" y1="0" x2="90" y2="40" stroke="gray" stroke-width="1" stroke-dasharray="2,2" />
-          <!-- 数据点 -->
-          <circle cx="30" cy="20" r="1.5" fill="#ec4899" />
-          <circle cx="70" cy="30" r="1.5" fill="#3b82f6" />
-        </svg>
-        <defs>
-          <linearGradient id="profitGradient" x1="0" y1="30" x2="0" y2="0">
-            <stop offset="0%" stop-color="rgba(59, 130, 246, 0.3)" />
-            <stop offset="100%" stop-color="rgba(59, 130, 246, 0)" />
-          </linearGradient>
-          <linearGradient id="salesGradient" x1="0" y1="30" x2="0" y2="0">
-            <stop offset="0%" stop-color="rgba(236, 72, 153, 0.3)" />
-            <stop offset="100%" stop-color="rgba(236, 72, 153, 0)" />
-          </linearGradient>
-        </defs>
-        <div class="absolute top-1/4 left-1/4 bg-white border border-gray-200 rounded p-2 text-sm shadow">
-          <p>日期销售节点</p>
-          <p>2019-09-29</p>
-        </div>
-        <div class="absolute bottom-2 left-2 text-xs">00</div>
-        <div class="absolute bottom-2 left-1/4 text-xs">00</div>
-        <div class="absolute bottom-2 left-1/2 text-xs">2</div>
-        <div class="absolute bottom-2 left-2/3 text-xs">4</div>
-        <div class="absolute bottom-2 left-3/4 text-xs">6</div>
-        <div class="absolute bottom-2 left-4/5 text-xs">8</div>
-        <div class="absolute bottom-2 left-5/6 text-xs">10</div>
-        <div class="absolute bottom-2 left-6/7 text-xs">12</div>
-        <div class="absolute bottom-2 left-7/8 text-xs">14</div>
-        <div class="absolute bottom-2 left-11/12 text-xs">16</div>
-        <div class="absolute top-2 left-2 text-xs">30</div>
-        <div class="absolute top-1/2 left-2 text-xs">20</div>
-        <div class="absolute bottom-1/2 left-2 text-xs">10</div>
+      <TagBarChart />
       </div>
-    </div>
   </div>
 
   <!-- 同比增长卡片 -->
-  <div class="bg-blue-600 text-white p-4 rounded shadow w-1/4">
+  <!-- <div class="bg-blue-600 text-white p-4 rounded shadow w-1/4">
     <h2 class="text-lg font-semibold mb-2">同比增长</h2>
     <p class="text-3xl font-bold mb-2">-58.26%</p>
     <p class="text-sm mb-2">-25.58% <i class="fas fa-caret-up"></i></p>
@@ -91,13 +42,13 @@
     </div>
     <p class="text-xs mb-2">张三、李四、刘乐已送达</p>
     <button class="text-xs text-blue-200">查看更多&gt;</button>
-  </div>
+  </div> -->
 </template>
 
 <script setup lang="ts">
 import StatisticsCard from './statisticsCard.vue';
 import StatisticsHead from './statisticsHead.vue';
-
+import TagBarChart from "./TagBarChart.vue";
 // 可在此处添加 TypeScript 类型定义和业务逻辑
 </script>
 

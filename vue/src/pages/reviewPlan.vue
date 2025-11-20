@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import TagBarChart from "@/components/TagBarChart.vue";
+import Calendar from "@/components/Calendar.vue";
 </script>
 
 <template>
-  <div class="h-screen flex flex-col bg-gray-50"></div>
-
-  <div class="flex w-4/5">
-    <TagBarChart />
+  <div class="h-fill flex items-center justify-center flex-col bg-gray-50">
+    <div class="flex w-4/5">
+      <Calendar />
+    </div>
   </div>
 </template>

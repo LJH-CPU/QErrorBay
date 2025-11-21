@@ -14,6 +14,7 @@ declare module 'vue' {
     Calendar: typeof import('./src/components/Calendar.vue')['default']
     DirectoryEntry: typeof import('./src/components/DirectoryEntry.vue')['default']
     ElButton: typeof import('element-plus/es')['ElButton']
+    ElButtonGroup: typeof import('element-plus/es')['ElButtonGroup']
     ElCalendar: typeof import('element-plus/es')['ElCalendar']
     ElDialog: typeof import('element-plus/es')['ElDialog']
     ElForm: typeof import('element-plus/es')['ElForm']

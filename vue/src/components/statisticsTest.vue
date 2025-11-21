@@ -20,7 +20,7 @@
           <path d="M10,10 C30,5 70,15 90,10" stroke="white" stroke-width="2" fill="none" />
         </svg>
       </div>
-      <p class="text-xs mb-2">张三、李四、刘乐已送达</p>
+      <!-- <p class="text-xs mb-2">张三、李四、刘乐已送达</p> -->
       <button class="text-xs text-blue-200">查看更多&gt;</button>
     </div>
 

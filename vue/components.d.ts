@@ -19,6 +19,7 @@ declare module 'vue' {
     ErrorCardSearchBox: typeof import('./src/components/errorCardSearchBox.vue')['default']
     PageHead: typeof import('./src/components/pageHead.vue')['default']
     PageTabber: typeof import('./src/components/pageTabber.vue')['default']
+    PlanCalendar: typeof import('./src/components/planCalendar.vue')['default']
     RingCircle: typeof import('./src/components/RingCircle.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

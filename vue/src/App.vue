@@ -1,27 +1,15 @@
-<template>
-  <div class="h-screen flex flex-col bg-gray-50">
-    <!-- 顶部导航 -->
-    <PageHead />
-    <!-- 主内容区域(给底部预留了16px的空间，解决了tabber挡住这个一些主体界面的bug，顺手因为加了overflow，把Pageehead的位置给固定了)-->
-    <main class="flex-1 overflow-auto pb-16">
-      <router-view />
-    </main>
+<script setup lang="ts">
+import axios from 'axios'
+import { ref } from 'vue'
 
-    <!-- 底部导航 -->
-    <PageTabber />
-  </div>
-</template>
-
-<script lang="ts">
-import { defineComponent } from "vue";
-import PageTabber from "./components/pageTabber.vue";
-import PageHead from "./components/pageHead.vue";
-
-export default defineComponent({
-  name: "App",
-  components: {
-    PageTabber,
-    PageHead,
-  },
-});
+const msg = ref('')          // 用来显示后端返回
+async function loadData() {
+  const res = await axios.get('/api/hello')
+  msg.value = res.data.message
+}
 </script>
+
+<template>
+  <button @click="loadData">点我请求后端</button>
+  <p>{{ msg }}</p>
+</template>

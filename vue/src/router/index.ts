@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import type { RouteRecordRaw } from "vue-router";
 
 // 导入你的页面组件
-const PageLogin = () => import("@/pages/pagelogin.vue");
+const PageLogin = () => import("@/pages/pageLogin.vue");
 const PageIndex = () => import("@/pages/pageIndex.vue");
 const ErrorBook = () => import("@/pages/errorBook.vue");
 const Statistics = () => import("@/pages/errorStatistics.vue");

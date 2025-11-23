@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import type { RouteRecordRaw } from "vue-router";
 
 // 导入你的页面组件
+const PageLogin = () => import("@/pages/pagelogin.vue");
 const PageIndex = () => import("@/pages/pageIndex.vue");
 const ErrorBook = () => import("@/pages/errorBook.vue");
 const Statistics = () => import("@/pages/errorStatistics.vue");
@@ -10,6 +11,11 @@ const ReviewPlan = () => import("@/pages/reviewPlan.vue");
 const routes: RouteRecordRaw[] = [
   {
     path: "/",
+    name: "login",
+    component: PageLogin,
+  },
+  {
+    path: "/home",
     name: "Home",
     component: PageIndex,
   },

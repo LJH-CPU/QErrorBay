@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const request = axios.create({
-  baseURL: "/api", // 后端地址，按你的实际改
+  baseURL: "http://localhost:8080", // 后端地址，按你的实际改
   timeout: 10000, // 10 秒超时
 });
 

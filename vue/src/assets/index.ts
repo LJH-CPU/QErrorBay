@@ -41,4 +41,12 @@ const router = createRouter({
   routes,
 });
 
+//只要用户没登录（浏览器里没 token），就强制他先去登录页；登录了才放行
+
+// 注册一个全局前置钩子——每次跳页面前都会先跑这个函数。
+// router.beforeEach((to, from, next) => {
+//   const token = localStorage.getItem("token");//提取token
+//   if (to.path !== "/" && !token) return next("/");
+//   next();
+// });
 export default router;

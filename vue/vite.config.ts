@@ -27,7 +27,7 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)), //设置路径别名 @ 指向项目中的 ./src 目录，方便导入组件或模块时使用 @/components/xxx.vue 而不是 ../../components/xxx.vue。
     },
   },
-  //配置后端的地址
+  //配置后端的地址,/api不影响后端的路径
   server: {
   proxy: {
     '/api': {

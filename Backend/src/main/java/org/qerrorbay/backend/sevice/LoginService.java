@@ -11,10 +11,12 @@ public class LoginService  implements LoginServiceImpl {
     @Autowired
     private loginMapper loginMapper;
     public void addUser(User  user) {
+
         loginMapper.insert(user);
     }
     public User getUser(String phoneId) {
         log.info("用户登录：{}", phoneId);
+
         return loginMapper.getUser(phoneId);
     }
 

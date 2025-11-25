@@ -3,7 +3,7 @@ spring:
     name: spring-boot-demo
   datasource:
     driver-class-name: com.mysql.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/tlias   # 端口映射到宿主机 3306
+    url: jdbc:mysql://localhost:3306/QerrorBay  # 端口映射到宿主机 3306
     username: root
     password: 123456
 mybatis:

@@ -15,11 +15,17 @@ public class LoginController {
     @Autowired
     private LoginServiceImpl LoginService; //调用接口
     @PostMapping("/login")
-    public Result login(@RequestBody User user) {
-        log.info("用户登录：{}", user);
-        LoginService.getUser(user.getPhoneId());
-        return Result.success();
+public Result login(@RequestBody User user) {
+    log.info("用户登录：{}", user);
+    User loginUser = LoginService.getUser(user.getPhoneId());
+    if (loginUser == null) {
+        return Result.error("用户不存在");
     }
+    if (!loginUser.getPassword().equals(user.getPassword())) {
+        return Result.error("密码错误");
+    }
+    return Result.success(loginUser);
+}
 
     @PostMapping("/register")
     public Result register(@RequestBody User user) {

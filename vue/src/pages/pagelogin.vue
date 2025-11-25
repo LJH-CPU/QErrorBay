@@ -89,6 +89,14 @@ import { login, register } from "@/api/login"; // 请求函数放在这里
 const isLogin = ref(true);
 function toggleMode() {
   isLogin.value = !isLogin.value;
+  // 重置表单数据
+  Object.assign(form, {
+    phoneId: "",
+    password: "",
+    username: "",
+    confirmPassword: "",
+    remember: false,
+  });
   ruleFormRef.value?.resetFields();
 }
 
@@ -138,12 +146,17 @@ async function submit() {
       const res = await login({
         phoneId: form.phoneId,
         password: form.password,
-      });
+        
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      }) as any;
       // 存储用户信息 & token
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("username", res.data.username);
       localStorage.setItem("name", res.data.name);
       ElNotification({ type: "success", message: res.msg || "登录成功" });
+      
+      // 登录成功后跳转到首页
+      window.location.href = "/home";
     } else {
       // 注册
       const res = await register({

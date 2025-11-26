@@ -1,6 +1,6 @@
 <template>
   <div
-    class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-white"
+    class="min-h-fill flex items-center justify-center bg-gradient-to-br from-indigo-50 to-white"
   >
     <el-card class="w-[400px] shadow-xl">
       <template #header>
@@ -143,18 +143,18 @@ async function submit() {
   try {
     if (isLogin.value) {
       // 登录
-      const res = await login({
+      const res = (await login({
         phoneId: form.phoneId,
         password: form.password,
-        
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      }) as any;
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      })) as any;
       // 存储用户信息 & token
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("username", res.data.username);
       localStorage.setItem("name", res.data.name);
       ElNotification({ type: "success", message: res.msg || "登录成功" });
-      
+
       // 登录成功后跳转到首页
       window.location.href = "/home";
     } else {
@@ -172,6 +172,8 @@ async function submit() {
   } catch (e: any) {
     // 后端返回的错误直接弹出来
     ElNotification({ type: "error", message: e?.msg || "请求失败" });
+    alert("请求失败，请联系热心市民");
+    console.error(e);
   } finally {
     loading.value = false;
   }

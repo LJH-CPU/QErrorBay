@@ -29,12 +29,16 @@ export default defineConfig({
   },
   //配置后端的地址,/api不影响后端的路径
   server: {
-  proxy: {
-    '/api': {
-      target: 'http://localhost:8080',
-      changeOrigin: true
-    }
-  }
-}
+    host: "127.0.0.1",
+    port: 5173,
+    // 关键在这里
+    allowedHosts: ["www.u2827821.nyat.app"], //配置樱花穿透的域名
+    proxy: {
+      "/api": {
+        target: "http://localhost:8080",
+        changeOrigin: true,
+      },
+    },
+  },
 });
 

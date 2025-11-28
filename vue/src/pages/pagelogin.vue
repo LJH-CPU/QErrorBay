@@ -84,6 +84,7 @@ import type { FormInstance, FormRules } from "element-plus";
 import { User, Lock } from "@element-plus/icons-vue";
 import { ElNotification } from "element-plus";
 import { login, register } from "@/api/login"; // 请求函数放在这里
+import router from "@/router";
 
 /* 模式切换 */
 const isLogin = ref(true);
@@ -151,12 +152,14 @@ async function submit() {
       })) as any;
       // 存储用户信息 & token
       localStorage.setItem("token", res.data.token);
+      console.log(res.data.token);
       localStorage.setItem("username", res.data.username);
       localStorage.setItem("name", res.data.name);
       ElNotification({ type: "success", message: res.msg || "登录成功" });
 
       // 登录成功后跳转到首页
-      window.location.href = "/home";
+      router.push('/home')
+      // window.location.href = "/home";
     } else {
       // 注册
       const res = await register({

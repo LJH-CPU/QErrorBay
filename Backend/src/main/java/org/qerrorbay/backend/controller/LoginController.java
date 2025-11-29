@@ -4,8 +4,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.qerrorbay.backend.pojo.Result;
 import org.qerrorbay.backend.pojo.User;
 import org.qerrorbay.backend.sevice.LoginServiceImpl;
+import org.qerrorbay.backend.util.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Slf4j
 @RestController
@@ -21,11 +25,21 @@ public Result login(@RequestBody User user) {
     if (loginUser == null) {
         return Result.error("用户不存在");
     }
+
     if (!loginUser.getPassword().equals(user.getPassword())) {
         return Result.error("密码错误");
     }
-    return Result.success(loginUser);
+        Map<String,Object> dataMap = new HashMap<>();
+        dataMap.put("id", user.getPhoneId());
+        dataMap.put("username", user.getUsername());
+
+        String jwt = JwtUtils.generateJwt(dataMap);
+        System.out.println("token"+jwt);
+        loginUser.setToken(jwt);// 将jwt生成的token返回给前端
+
+        return Result.success(loginUser);
 }
+
 
     @PostMapping("/register")
     public Result register(@RequestBody User user) {
@@ -33,8 +47,6 @@ public Result login(@RequestBody User user) {
         LoginService.addUser(user);
         return Result.success();
     }
-
-
 
 
 }

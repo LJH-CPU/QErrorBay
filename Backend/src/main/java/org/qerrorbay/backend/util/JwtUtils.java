@@ -16,6 +16,7 @@ public class JwtUtils {
      * 生成JWT令牌
      * @return
      */
+
         public static String generateJwt(Map<String,Object> claims){
         String jwt = Jwts.builder()//创建JWT构建器实例
                 .addClaims(claims)//添加载荷数据，claims参数包含要存储在token中的键值对信息

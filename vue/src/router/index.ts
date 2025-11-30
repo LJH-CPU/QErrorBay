@@ -45,16 +45,16 @@ const router = createRouter({
 
 // 注册一个全局前置钩子——每次跳页面前都会先跑这个函数。
 
-router.beforeEach((to, from, next) => {
+// router.beforeEach((to, from, next) => {
 
-  console.log('[guard] to:', to.path);
+//   console.log('[guard] to:', to.path);
   
-  const token = localStorage.getItem("token"); //提取token
+//   const token = localStorage.getItem("token"); //提取token
 
-  console.log('[guard] token:' , token);
-  if (to.path !== "/" && !token)
-    return next("/");
-    next();
-});
+//   console.log('[guard] token:' , token);
+//   if (to.path !== "/" && !token)
+//     return next("/");
+//     next();
+// });
 
 export default router;

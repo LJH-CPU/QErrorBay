@@ -9,7 +9,8 @@
 import ErrorCardSearchBox from './errorCardSearchBox.vue';
 
 // 搜索回调
-function onSearch(item:{label:string,value:any}){
+
+function onSearch(item:{label:string,value:unknown}){
   console.log('选中:', item)
   // 这里去调接口 / 更新列表
 }

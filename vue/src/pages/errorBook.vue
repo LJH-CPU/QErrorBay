@@ -133,4 +133,5 @@ const mockList: CardItem[] = [
 
   // ...
 ];
+
 </script>

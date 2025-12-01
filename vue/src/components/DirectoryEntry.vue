@@ -2,9 +2,7 @@
 <template>
   <div class="flex h-screen">
     <!-- 左侧功能栏 -->
-    <aside
-      class="w-40 h-full bg-gray-100 flex flex-col items-center py-4 space-y-4 shadow"
-    >
+    <aside class="w-40 h-full bg-gray-100 flex flex-col items-center py-4 space-y-4 shadow">
       <h1 class="text-lg font-semibold">功能区域</h1>
       <button
         v-for="(item, idx) in menuList"
@@ -26,24 +24,13 @@
       size="420px"
       :before-close="handleClose"
     >
-      <el-form
-        ref="formRef"
-        :model="form"
-        :rules="rules"
-        label-width="80px"
-        class="mt-4"
-      >
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="80px" class="mt-4">
         <el-form-item label="错题标题" prop="title">
           <el-input v-model="form.title" placeholder="请输入错题标题" />
         </el-form-item>
 
         <el-form-item label="错题内容" prop="desc">
-          <el-input
-            v-model="form.desc"
-            type="textarea"
-            :rows="4"
-            placeholder="请输入题目内容"
-          />
+          <el-input v-model="form.desc" type="textarea" :rows="4" placeholder="请输入题目内容" />
         </el-form-item>
 
         <el-form-item label="错题标签">
@@ -66,16 +53,14 @@
             ref="uploadRef"
             class="w-full"
             drag
-            action="https://your-oss-upload-endpoint" 
+            action="https://your-oss-upload-endpoint"
             :limit="1"
             :on-success="handleUploadSuccess"
             :on-remove="handleRemove"
             :before-upload="beforeUpload"
           >
             <el-icon class="el-icon--upload"><upload-filled /></el-icon>
-            <div class="el-upload__text">
-              将图片拖到此处或 <em>点击上传</em>
-            </div>
+            <div class="el-upload__text">将图片拖到此处或 <em>点击上传</em></div>
           </el-upload>
         </el-form-item>
 
@@ -89,87 +74,87 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue'
-import { ElMessage, ElMessageBox } from 'element-plus'
-import { UploadFilled } from '@element-plus/icons-vue'
-import axios from 'axios'
+import { ref, reactive } from "vue";
+import { ElMessage, ElMessageBox } from "element-plus";
+import { UploadFilled } from "@element-plus/icons-vue";
+import axios from "axios";
 
 /* ----------------- 左侧菜单 ----------------- */
-const active = ref(0)
+const active = ref(0);
 const menuList = ref([
-  { icon: '💬', label: '拍照上传' },
-  { icon: '📄', label: '文档上传' },
-  { icon: '🔍', label: '搜索上传' },
-  { icon: '📚', label: '导出pdf' },
-])
+  { icon: "💬", label: "拍照上传" },
+  { icon: "📄", label: "文档上传" },
+  { icon: "🔍", label: "搜索上传" },
+  { icon: "📚", label: "导出pdf" },
+]);
 
-const visible = ref(false)
+const visible = ref(false);
 function handleMenuClick(idx: number) {
-  active.value = idx
-  if (idx === 0) visible.value = true
+  active.value = idx;
+  if (idx === 0) visible.value = true;
 }
 
 /* ----------------- 表单 ----------------- */
-const formRef = ref()
+const formRef = ref();
 const form = reactive({
-  title: '',
-  desc: '',
+  title: "",
+  desc: "",
   tags: [] as string[],
-  img: '',
-})
+  img: "",
+});
 
 const rules = {
-  title: [{ required: true, message: '请输入错题标题', trigger: 'blur' }],
-  desc: [{ required: true, message: '请输入错题内容', trigger: 'blur' }],
-}
+  title: [{ required: true, message: "请输入错题标题", trigger: "blur" }],
+  desc: [{ required: true, message: "请输入错题内容", trigger: "blur" }],
+};
 
 function handleUploadSuccess(res: any) {
   // 假设 OSS 直传返回 { url: 'https://xxx' }
-  form.img = res.url
+  form.img = res.url;
 }
 function handleRemove() {
-  form.img = ''
+  form.img = "";
 }
 function beforeUpload(file: File) {
-  const isImg = file.type.startsWith('image/')
-  if (!isImg) ElMessage.error('只能上传图片')
-  return isImg
+  const isImg = file.type.startsWith("image/");
+  if (!isImg) ElMessage.error("只能上传图片");
+  return isImg;
 }
 
 function handleClose(done?: () => void) {
-  ElMessageBox.confirm('确定关闭并清空已填写内容？')
+  ElMessageBox.confirm("确定关闭并清空已填写内容？")
     .then(() => {
-      resetForm()
-      done?.()
+      resetForm();
+      done?.();
     })
-    .catch(() => {})
+    .catch(() => {});
 }
 function resetForm() {
-  form.title = ''
-  form.desc = ''
-  form.tags = []
-  form.img = ''
-  visible.value = false
+  form.title = "";
+  form.desc = "";
+  form.tags = [];
+  form.img = "";
+  visible.value = false;
 }
 
 /* ----------------- 提交 ----------------- */
 async function submit() {
-  await formRef.value.validate()
+  await formRef.value.validate();
   try {
     const payload = {
       title: form.title,
       desc: form.desc,
       tags: form.tags,
       img: form.img,
-    }
-    const { data } = await axios.post('/adderrors', payload)
+    };
+    const { data } = await axios.post("/adderrors", payload);
     if (data.code === 1) {
-      ElMessage.success('上传成功')
-      resetForm()
+      ElMessage.success("上传成功");
+      resetForm();
     }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (e: any) {
-    ElMessage.error(e.response?.data?.msg || '上传失败')
+    ElMessage.error(e.response?.data?.msg || "上传失败");
   }
 }
 </script>

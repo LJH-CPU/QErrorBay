@@ -53,19 +53,25 @@
             ref="uploadRef"
             class="w-full"
             drag
-            action="https://your-oss-upload-endpoint"
+            :auto-upload="false"
             :limit="1"
-            :on-success="handleUploadSuccess"
+            :on-change="handleFileChange"
             :on-remove="handleRemove"
             :before-upload="beforeUpload"
+            accept="image/*"
           >
             <el-icon class="el-icon--upload"><upload-filled /></el-icon>
             <div class="el-upload__text">将图片拖到此处或 <em>点击上传</em></div>
+            <template #tip>
+              <div class="el-upload__tip text-xs text-gray-500">
+                支持 jpg、png、gif 格式，大小不超过 5MB
+              </div>
+            </template>
           </el-upload>
         </el-form-item>
 
         <el-form-item>
-          <el-button type="primary" @click="submit">提交</el-button>
+          <el-button type="primary" @click="submit" :loading="loading">提交</el-button>
           <el-button @click="handleClose">取消</el-button>
         </el-form-item>
       </el-form>
@@ -75,9 +81,10 @@
 
 <script setup lang="ts">
 import { ref, reactive } from "vue";
+import type { UploadFile, UploadInstance, FormInstance } from "element-plus";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { UploadFilled } from "@element-plus/icons-vue";
-import axios from "axios";
+import { adderror } from "@/api/adderror";
 
 /* ----------------- 左侧菜单 ----------------- */
 const active = ref(0);
@@ -88,80 +95,157 @@ const menuList = ref([
   { icon: "📚", label: "导出pdf" },
 ]);
 
+// 控制侧边栏菜单和拍照上传抽屉显示/隐藏的逻辑：
 const visible = ref(false);
 function handleMenuClick(idx: number) {
   active.value = idx;
   if (idx === 0) visible.value = true;
 }
 
-/* ----------------- 表单 ----------------- */
-const formRef = ref();
+/* ----------------- 表单相关 ----------------- */
+const formRef = ref<FormInstance>();
+const uploadRef = ref<UploadInstance>();
+const loading = ref(false);
+
 const form = reactive({
   title: "",
   desc: "",
   tags: [] as string[],
-  img: "",
 });
+
+// 存储图片文件
+const imageFile = ref<File | null>(null);
 
 const rules = {
   title: [{ required: true, message: "请输入错题标题", trigger: "blur" }],
   desc: [{ required: true, message: "请输入错题内容", trigger: "blur" }],
 };
 
-function handleUploadSuccess(res: any) {
-  // 假设 OSS 直传返回 { url: 'https://xxx' }
-  form.img = res.url;
-}
-function handleRemove() {
-  form.img = "";
-}
-function beforeUpload(file: File) {
-  const isImg = file.type.startsWith("image/");
-  if (!isImg) ElMessage.error("只能上传图片");
-  return isImg;
+// 文件改变事件（当用户上传照片就调用此函数，照片的值赋值给imageFile）
+// fileList: UploadFiles: 上传组件的文件列表（数组），包含所有已选择的文件（这里没有使用）
+function handleFileChange(file: UploadFile) {
+  if (file.raw) {
+    imageFile.value = file.raw;
+  }
 }
 
-function handleClose(done?: () => void) {
-  ElMessageBox.confirm("确定关闭并清空已填写内容？")
-    .then(() => {
-      resetForm();
-      done?.();
-    })
-    .catch(() => {});
+// 文件上传前验证
+function beforeUpload(file: File) {
+  const isImage = file.type.startsWith("image/");
+  const isLt5M = file.size / 1024 / 1024 < 5;
+
+  if (!isImage) {
+    ElMessage.error("只能上传图片格式文件!");
+    return false;
+  }
+
+  if (!isLt5M) {
+    ElMessage.error("图片大小不能超过5MB!");
+    return false;
+  }
+
+  return true;
 }
+
+// 移除文件
+function handleRemove() {
+  imageFile.value = null;
+  if (uploadRef.value) {
+    uploadRef.value.clearFiles();
+  }
+}
+
+// 关闭抽屉
+function handleClose(done?: () => void) {
+  if (form.title || form.desc || form.tags.length > 0 || imageFile.value) {
+    ElMessageBox.confirm("确定关闭并清空已填写内容？", "提示", {
+      confirmButtonText: "确定",
+      cancelButtonText: "取消",
+      type: "warning",
+    })
+      .then(() => {
+        resetForm();
+        done?.();
+      })
+      .catch(() => {});
+  } else {
+    resetForm();
+    done?.();
+  }
+}
+
+// 重置表单
 function resetForm() {
   form.title = "";
   form.desc = "";
   form.tags = [];
-  form.img = "";
+  imageFile.value = null;
+  if (uploadRef.value) {
+    uploadRef.value.clearFiles();
+  }
   visible.value = false;
 }
 
-/* ----------------- 提交 ----------------- */
+/* ----------------- 提交功能 ----------------- */
 async function submit() {
-  await formRef.value.validate();
+  // 检测是否填写
+  if (!formRef.value) return;
+
   try {
-    const payload = {
-      title: form.title,
-      desc: form.desc,
-      tags: form.tags,
-      img: form.img,
-    };
-    const { data } = await axios.post("/adderrors", payload);
+    // 表单验证
+    await formRef.value.validate();
+
+    // 检查图片文件
+    if (!imageFile.value) {
+      ElMessage.warning("请先上传错题图片");
+      return;
+    }
+
+    loading.value = true;
+
+    // 创建 FormData 对象
+    const formData = new FormData();
+
+    // 添加文本字段
+    formData.append("title", form.title);
+    formData.append("desc", form.desc);
+
+    // 将标签数组转换为 JSON 字符串
+    if (form.tags.length > 0) {
+      formData.append("tags", JSON.stringify(form.tags));
+    }
+
+    // 添加图片文件
+    formData.append("img", imageFile.value);
+
+    // 发送请求
+    const { data } = await adderror(formData);
+
     if (data.code === 1) {
       ElMessage.success("上传成功");
       resetForm();
+    } else {
+      ElMessage.error(data.msg || "上传失败");
     }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (e: any) {
-    ElMessage.error(e.response?.data?.msg || "上传失败");
+  } catch (error: any) {
+    // 验证失败或请求失败
+    if (error?.message && error.message !== "请先上传错题图片") {
+      ElMessage.error(error.response?.data?.msg || error.message || "上传失败");
+    }
+  } finally {
+    loading.value = false;
   }
 }
 </script>
 
 <style scoped>
 /* 让 el-upload 宽度撑满 */
-.el-upload-dragger {
+:deep(.el-upload-dragger) {
   width: 100% !important;
+}
+
+/* 抽屉内容区域样式 */
+:deep(.el-drawer__body) {
+  padding: 20px;
 }
 </style>

@@ -1,15 +1,15 @@
 // src/utils/request.ts
 import axios from "axios";
-
+// 创建了个人的axios的示例，所以的请求都调用这个。方便后期一键修改
 const request = axios.create({
-  baseURL: "http://localhost:8080", // 后端地址，按你的实际改
+  baseURL: "http://localhost:8080", // 后端地址，按你的实际改。给每个接口都加上这个前缀
   timeout: 10000, // 10 秒超时
 });
 
 // 响应拦截器：统一把后端 data 抛出去
 request.interceptors.response.use(
-  (response) => response.data,
-  (error) => Promise.reject(error.response?.data || error)
+  (response) => response.data, // 将返回的json里的data对象
+  (error) => Promise.reject(error.response?.data || error) // 将里面可读的错误抛出去
 );
 
 export default request;

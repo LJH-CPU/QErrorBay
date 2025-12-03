@@ -6,6 +6,7 @@ import org.qerrorbay.backend.pojo.Error;
 import org.qerrorbay.backend.pojo.Result;
 import org.qerrorbay.backend.pojo.User;
 import org.qerrorbay.backend.sevice.ErrorServiceImpl;
+import org.qerrorbay.backend.util.AliOssUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -35,6 +36,7 @@ public Result adderror(@RequestParam String title,
         Error error = new Error();
         error.setTitle(title);
         error.setDesc(desc);
+        error.setImg(img);
 
         // 处理 tags
         if (tags != null && !tags.isEmpty()) {
@@ -44,9 +46,11 @@ public Result adderror(@RequestParam String title,
         }
 
         // TODO: 实现文件上传到阿里云OSS的逻辑
-        // String fileUrl = ossService.uploadFile(img);
-        // error.setImg(fileUrl);
-        // errorService.save(error);
+         String fileUrl = AliOssUtil.upload(img);
+         error.setImgUrl(fileUrl);
+        System.out.println("---------------"+error.getImgUrl());
+
+//         ErrorService.save(error);
 
         log.info("接收到错题信息: {}", error);
         return Result.success();
@@ -56,13 +60,6 @@ public Result adderror(@RequestParam String title,
     }
 }
 
-
-    @Autowired
-    private MultipartResolver resolver;
-    @GetMapping("/test")
-    public String test() {
-        return resolver.getClass().toString();   // 应该能看到 StandardServletMultipartResolver
-    }
 
 
 }

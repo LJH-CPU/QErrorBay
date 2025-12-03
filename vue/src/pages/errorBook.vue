@@ -19,7 +19,7 @@ import type { CardItem } from "@/types";
 const mockList: CardItem[] = [
   {
     id: 1,
-    title: "我爱吃火鸡味锅巴",
+    title: "我爱吃",
     desc: "Open http://localhost:5173/__devtools__Vue DevTools: Open http://localhost:5173/__devtools__/",
     finishCount: 3,
     img: "/images/1.jpg",
@@ -30,7 +30,7 @@ const mockList: CardItem[] = [
     desc: " Vue DevTools: Open http://localhost:5173/__devtools__123456789Open http://localhost:5173/__devtools__Vue DevTools: Open http://localhost:5173/__devtools__/ ",
     tags: ["数学", "语文"],
     finishCount: 3,
-    img: "/images/2.jpg",
+    img: "https://qerror-bay.oss-cn-beijing.aliyuncs.com/error/2025-12-03/cd45344f-fb2a-4617-a1da-ca17743428fc.png",
   },
   {
     id: 3,

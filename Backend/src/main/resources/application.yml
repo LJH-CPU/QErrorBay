@@ -6,6 +6,11 @@ spring:
     url: jdbc:mysql://localhost:3306/QerrorBay  # 端口映射到宿主机 3306
     username: root
     password: 123456
+  servlet:
+    multipart:
+      enabled: true          # 确认没被改成 false
+      max-file-size: 10MB    # 按需调
+      max-request-size: 10MB
 mybatis:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

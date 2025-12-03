@@ -4,12 +4,26 @@ import axios from "axios";
 const request = axios.create({
   baseURL: "http://localhost:8080", // 后端地址，按你的实际改。给每个接口都加上这个前缀
   timeout: 10000, // 10 秒超时
+  withCredentials: false, // ① 关键：允许携带 cookie
 });
 
 // 响应拦截器：统一把后端 data 抛出去
 request.interceptors.response.use(
   (response) => response.data, // 将返回的json里的data对象
+
   (error) => Promise.reject(error.response?.data || error) // 将里面可读的错误抛出去
+);
+
+/* ① 请求拦截器：统一带 token */
+request.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("token"); // 或从 cookie / pinia 拿
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
 );
 
 export default request;

@@ -1,12 +1,15 @@
 package org.qerrorbay.backend.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.jsonwebtoken.Claims;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.qerrorbay.backend.pojo.Error;
 import org.qerrorbay.backend.pojo.Result;
 import org.qerrorbay.backend.pojo.User;
 import org.qerrorbay.backend.sevice.ErrorServiceImpl;
 import org.qerrorbay.backend.util.AliOssUtil;
+import org.qerrorbay.backend.util.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -24,8 +27,19 @@ public class ErrorController {
 public Result adderror(@RequestParam String title,
                        @RequestParam String desc,
                        @RequestParam(required = false) String tags,
-                       @RequestParam("img") MultipartFile img) {
+                       @RequestParam("img") MultipartFile img ,
+                       HttpServletRequest request) {
     try {
+        // 从JWT中获取用户信息
+        String jwt = request.getHeader("Authorization");
+        if (jwt != null && jwt.startsWith("Bearer ")) {
+            jwt = jwt.substring(7); // 移除 "Bearer " 前缀
+        }
+
+        Claims claims = JwtUtils.parseJWT(jwt);
+        String phoneId = (String) claims.get("id"); // 从JWT中获取手机号
+
+        System.out.println("手机号: " + phoneId);
 
         // 查看img文件内容
         log.info("文件名称: {}", img.getOriginalFilename());
@@ -35,8 +49,9 @@ public Result adderror(@RequestParam String title,
         // 构建 Error 对象
         Error error = new Error();
         error.setTitle(title);
-        error.setDesc(desc);
+        error.setDescription(desc);
         error.setImg(img);
+        error.setPhoneId(phoneId);
 
         // 处理 tags
         if (tags != null && !tags.isEmpty()) {
@@ -49,10 +64,11 @@ public Result adderror(@RequestParam String title,
          String fileUrl = AliOssUtil.upload(img);
          error.setImgUrl(fileUrl);
         System.out.println("---------------"+error.getImgUrl());
-
-//         ErrorService.save(error);
-
         log.info("接收到错题信息: {}", error);
+        ErrorService.adderror(error);
+
+
+
         return Result.success();
     } catch (Exception e) {
         log.error("文件上传失败", e);

@@ -1,23 +1,39 @@
 package org.qerrorbay.backend.sevice;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
+import org.qerrorbay.backend.mapper.errorMapper;
 import org.qerrorbay.backend.mapper.loginMapper;
+import org.qerrorbay.backend.pojo.Error;
 import org.qerrorbay.backend.pojo.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 @Slf4j
 @Service
-public class ErrorService  implements ErrorServiceImpl {
+public class ErrorService implements ErrorServiceImpl {
     @Autowired
-    private loginMapper loginMapper;
-    public void addUser(User  user) {
+    private errorMapper errorMapper;
 
-        loginMapper.insert(user);
+    @Override
+    public void adderror(Error error) {
+        // 将 tags 数组转换为 JSON 字符串
+        try {
+            if (error.getTags() != null && error.getTags().length > 0) {
+                ObjectMapper objectMapper = new ObjectMapper();
+                String tagsJson = objectMapper.writeValueAsString(error.getTags());
+                error.setTagsJson(tagsJson); // 设置 tagsJson 字段用于数据库存储
+            } else {
+                // 如果没有标签，设置为空数组的 JSON
+                error.setTagsJson("[]");
+            }
+        } catch (Exception e) {
+            log.error("转换 tags 失败", e);
+            // 设置默认值避免空值
+            error.setTagsJson("[]");
+        }
+
+        // 调用 mapper, 给数据库添加错题
+        errorMapper.adderror(error);
     }
-    public User getUser(String phoneId) {
-        log.info("用户登录：{}", phoneId);
-
-        return loginMapper.getUser(phoneId);
-    }
-
 }
+

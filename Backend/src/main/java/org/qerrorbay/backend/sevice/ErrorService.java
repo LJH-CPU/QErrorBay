@@ -31,9 +31,11 @@ public class ErrorService implements ErrorServiceImpl {
             // 设置默认值避免空值
             error.setTagsJson("[]");
         }
+        log.info("发给mapper接收到错题信息: {}", error);
 
         // 调用 mapper, 给数据库添加错题
-        errorMapper.adderror(error);
+        errorMapper.addError( error.getTitle(), error.getDescription(), error.getImgUrl(), error.getTagsJson(), error.getPhoneId(),error);
+        errorMapper.updateLink(Long.valueOf(error.getId()));
     }
 }
 

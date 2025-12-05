@@ -14,4 +14,5 @@ public class Error {
     private MultipartFile img;
     private String phoneId;
     private String tagsJson;
+    private String id;
 }

@@ -22,60 +22,51 @@ public class ErrorController {
     // 前端发送请求，controller接受前端发送的处理请求
     // 自动注入实现类对象到这接口里面
     @Autowired
-    private ErrorServiceImpl ErrorService; //调用接口
- @PostMapping("/adderror")
-public Result adderror(@RequestParam String title,
-                       @RequestParam String desc,
-                       @RequestParam(required = false) String tags,
-                       @RequestParam("img") MultipartFile img ,
-                       HttpServletRequest request) {
-    try {
-        // 从JWT中获取用户信息
-        String jwt = request.getHeader("Authorization");
-        if (jwt != null && jwt.startsWith("Bearer ")) {
-            jwt = jwt.substring(7); // 移除 "Bearer " 前缀
+    private ErrorServiceImpl errorService; //调用接口
+    @PostMapping("/adderror")
+    public Result adderror(@RequestParam String title,
+                           @RequestParam String desc,
+                           @RequestParam(required = false) String tags,
+                           @RequestParam("img") MultipartFile img,
+                           HttpServletRequest request) {
+
+        try {
+            String jwt = request.getHeader("Authorization");
+            if (jwt != null && jwt.startsWith("Bearer ")) {
+                jwt = jwt.substring(7);
+            }
+            Claims claims = JwtUtils.parseJWT(jwt);
+            String phoneId = (String) claims.get("id");
+
+            // 1. 空文件直接拒绝
+            if (img == null || img.isEmpty()) {
+                return Result.error("请上传图片");
+            }
+
+            // 2. 上传到 OSS
+            String fileUrl = AliOssUtil.upload(img);
+
+            // 3. 组装 pojo
+            Error error = new Error();
+            error.setTitle(title);
+            error.setDescription(desc);
+            error.setImgUrl(fileUrl);
+            error.setPhoneId(phoneId);
+
+            if (tags != null && !tags.isEmpty()) {
+                error.setTags(new ObjectMapper().readValue(tags, String[].class));
+            }
+
+            // 4. 落库
+            errorService.adderror(error);   // 注意方法名大小写统一
+            return Result.success();
+        } catch (Exception e) {
+            log.error("adderror 异常", e);
+            return Result.error(e.getMessage());  // 让前端看到真实原因
         }
-
-        Claims claims = JwtUtils.parseJWT(jwt);
-        String phoneId = (String) claims.get("id"); // 从JWT中获取手机号
-
-        System.out.println("手机号: " + phoneId);
-
-        // 查看img文件内容
-        log.info("文件名称: {}", img.getOriginalFilename());
-        log.info("文件大小: {} bytes", img.getSize());
-        log.info("文件类型: {}", img.getContentType());
-        log.info("是否为空: {}", img.isEmpty());
-        // 构建 Error 对象
-        Error error = new Error();
-        error.setTitle(title);
-        error.setDescription(desc);
-        error.setImg(img);
-        error.setPhoneId(phoneId);
-
-        // 处理 tags
-        if (tags != null && !tags.isEmpty()) {
-            ObjectMapper objectMapper = new ObjectMapper();
-            String[] tagArray = objectMapper.readValue(tags, String[].class);
-            error.setTags(tagArray);
-        }
-
-        // TODO: 实现文件上传到阿里云OSS的逻辑
-         String fileUrl = AliOssUtil.upload(img);
-         error.setImgUrl(fileUrl);
-        System.out.println("---------------"+error.getImgUrl());
-        log.info("接收到错题信息: {}", error);
-        ErrorService.adderror(error);
-
-
-
-        return Result.success();
-    } catch (Exception e) {
-        log.error("文件上传失败", e);
-        return Result.error("文件上传失败");
     }
 }
 
 
 
-}
+

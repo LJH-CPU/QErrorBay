@@ -4,24 +4,30 @@ package org.qerrorbay.backend.mapper;
 import org.apache.ibatis.annotations.*;
 import org.qerrorbay.backend.pojo.Error;
 import org.qerrorbay.backend.pojo.User;
+import org.springframework.cglib.core.Local;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Mapper
 public interface errorMapper {
     // 给数据库插入数据
-    @Insert("INSERT INTO error_book " +
-            "(title, description, image, tags, phoneId) " +
+    @Insert("INSERT INTO errorBook " +
+            "(title, description, image, tags, phoneId,created_at) " +
             "VALUES " +
-            "(#{title}, #{description}, #{imgUrl}, #{tagsJson}, #{phoneId})")
+            "(#{title}, #{description}, #{imgUrl}, #{tagsJson}, #{phoneId},#{created_at})")
     @Options(useGeneratedKeys = true, keyProperty = "error.id")
     void addError(@Param("title")   String title,
                   @Param("description") String description,
                   @Param("imgUrl")      String imgUrl,
                   @Param("tagsJson")    String tagsJson,   // 传字符串 ["语文"]
                   @Param("phoneId")     String phoneId,
+                  @Param(("created_at")) LocalDateTime created_at,
+
                   Error error);   // 字符串
 
-    @Update("UPDATE error_book " +
-            "SET link = CONCAT('/error-book/', #{id}) " +
+    @Update("UPDATE errorBook " +
+            "SET link = CONCAT('/errorBook/', #{id}) " +
             "WHERE id = #{id}")
     void updateLink(@Param("id") Long id);
 

@@ -8,11 +8,18 @@ import org.qerrorbay.backend.pojo.Error;
 import org.qerrorbay.backend.pojo.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.servlet.View;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Slf4j
 @Service
 public class ErrorService implements ErrorServiceImpl {
     @Autowired
     private errorMapper errorMapper;
+    @Autowired
+    private View error;
 
     @Override
     public void adderror(Error error) {
@@ -31,10 +38,14 @@ public class ErrorService implements ErrorServiceImpl {
             // 设置默认值避免空值
             error.setTagsJson("[]");
         }
+
+        // 给错题添加上传的时间
+        error.setCreatedAt(LocalDateTime.now());
+
         log.info("发给mapper接收到错题信息: {}", error);
 
         // 调用 mapper, 给数据库添加错题
-        errorMapper.addError( error.getTitle(), error.getDescription(), error.getImgUrl(), error.getTagsJson(), error.getPhoneId(),error);
+        errorMapper.addError( error.getTitle(), error.getDescription(), error.getImgUrl(), error.getTagsJson(), error.getPhoneId(),error.getCreatedAt(),error);
         errorMapper.updateLink(Long.valueOf(error.getId()));
     }
 }

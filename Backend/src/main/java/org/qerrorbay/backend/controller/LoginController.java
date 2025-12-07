@@ -45,7 +45,7 @@ public Result login(@RequestBody User user) {
     public Result register(@RequestBody User user) {
         log.info("用户注册：{}", user);
         LoginService.addUser(user);
-        return Result.success();
+        return Result.success("注册成功");
     }
 
 

@@ -150,6 +150,7 @@ async function submit() {
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       })) as any;
+      alert(res.code);
       // 存储用户信息 & token
       localStorage.setItem("token", res.data.token);
       console.log(res.data.token);
@@ -158,7 +159,7 @@ async function submit() {
       ElNotification({ type: "success", message: res.msg || "登录成功" });
 
       // 登录成功后跳转到首页
-      router.push('/home')
+      router.push("/home");
       // window.location.href = "/home";
     } else {
       // 注册
@@ -167,7 +168,7 @@ async function submit() {
         password: form.password,
         username: form.username,
       });
-      ElNotification({ type: "success", message: res.msg || "注册成功" });
+      ElNotification({ type: "success", message: res.data || "注册成功" });
       toggleMode(); // 注册完直接切登录
     }
 

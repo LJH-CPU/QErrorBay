@@ -130,7 +130,7 @@ const current = ref(1); // 当前页
 /* 2. 计算总量 */
 const total = computed(() => props.list.length);
 
-/* 3. 当前页数据 */
+/* 3. 展示当前页数据 */
 const pageList = computed(() => {
   const start = (current.value - 1) * pageSize.value;
   const end = start + pageSize.value;

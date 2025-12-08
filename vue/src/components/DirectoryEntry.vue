@@ -226,7 +226,7 @@ async function submit() {
     } else {
       ElMessage.error(data.msg || "上传失败");
     }
-  } catch (error: any) {
+  } catch (error: Error) {
     // 验证失败或请求失败
     if (error?.message && error.message !== "请先上传错题图片") {
       ElMessage.error(error.response?.data?.msg || error.message || "上传失败");

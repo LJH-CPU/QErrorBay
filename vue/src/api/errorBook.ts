@@ -1,13 +1,8 @@
 // src/api/error.ts
 import request from "@/utils/request";
+import type { CardItem } from "@/types";
 
-/**
- * 分页获取错题列表
- * @param page  当前页码，从 1 开始
- * @param size  每页条数
- */
-export function getErrorPage(page: number, size: number) {
-  return request.get("/api/errors/page", {
-    params: { page, size },
-  });
-}
+export const getErrorPage = async (): Promise<CardItem[]> => {
+  const { data } = await request.get<CardItem[]>("/api/errors");
+  return data;
+};

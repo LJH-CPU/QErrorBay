@@ -3,14 +3,11 @@ package org.qerrorbay.backend.sevice;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.qerrorbay.backend.mapper.errorMapper;
-import org.qerrorbay.backend.mapper.loginMapper;
 import org.qerrorbay.backend.pojo.Error;
-import org.qerrorbay.backend.pojo.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.View;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Slf4j
@@ -47,6 +44,12 @@ public class ErrorService implements ErrorServiceImpl {
         // 调用 mapper, 给数据库添加错题
         errorMapper.addError( error.getTitle(), error.getDescription(), error.getImgUrl(), error.getTagsJson(), error.getPhoneId(),error.getCreatedAt(),error);
         errorMapper.updateLink(Long.valueOf(error.getId()));
+    }
+
+    @Override
+    public Error[] getErrorList(String phoneId) {
+        log.info( "用户获取错题列表: {}", phoneId);
+        return errorMapper.getErrorList(phoneId);
     }
 }
 

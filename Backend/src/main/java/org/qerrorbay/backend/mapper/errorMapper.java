@@ -3,10 +3,7 @@ package org.qerrorbay.backend.mapper;
 
 import org.apache.ibatis.annotations.*;
 import org.qerrorbay.backend.pojo.Error;
-import org.qerrorbay.backend.pojo.User;
-import org.springframework.cglib.core.Local;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Mapper
@@ -32,5 +29,7 @@ public interface errorMapper {
     void updateLink(@Param("id") Long id);
 
 
+    @Select("SELECT * FROM errorBook WHERE phoneId = #{phoneId}")
+    Error[] getErrorList(String phoneId);
 }
 

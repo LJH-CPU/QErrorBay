@@ -6,4 +6,5 @@ public interface ErrorServiceImpl {
 
     void adderror(Error error);
 
+    Error[] getErrorList(String PhoneId);
 }

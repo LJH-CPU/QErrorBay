@@ -65,6 +65,20 @@ public class ErrorController {
             return Result.error(e.getMessage());  // 让前端看到真实原因
         }
     }
+
+    @GetMapping("/getErrorPage")
+    public Result getErrorPage(HttpServletRequest request) {
+
+        String jwt = request.getHeader("Authorization");
+        if (jwt != null && jwt.startsWith("Bearer ")) {
+            jwt = jwt.substring(7);
+        }
+        Claims claims = JwtUtils.parseJWT(jwt);
+        String phoneId = (String) claims.get("id");
+        log.info("获取错题的列表");
+        return Result.success(errorService.getErrorList(phoneId));
+    }
+
 }
 
 

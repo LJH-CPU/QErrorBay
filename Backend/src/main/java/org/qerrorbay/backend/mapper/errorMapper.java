@@ -3,8 +3,10 @@ package org.qerrorbay.backend.mapper;
 
 import org.apache.ibatis.annotations.*;
 import org.qerrorbay.backend.pojo.Error;
+import org.qerrorbay.backend.pojo.ErrorReturn;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Mapper
 public interface errorMapper {
@@ -29,7 +31,13 @@ public interface errorMapper {
     void updateLink(@Param("id") Long id);
 
 
-    @Select("SELECT * FROM errorBook WHERE phoneId = #{phoneId}")
-    Error[] getErrorList(String phoneId);
+    @Select("SELECT title       AS title, " +
+            "       description   AS description, " +
+            "       image         AS img, " +   // 数据库字段 image → 属性 img
+            "       link          AS link " +
+            "FROM   errorBook " +
+            "WHERE  phoneId = #{phoneId}")
+    ErrorReturn[] getErrorList(String phoneId);
+
 }
 

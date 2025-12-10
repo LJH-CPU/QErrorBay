@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.qerrorbay.backend.mapper.errorMapper;
 import org.qerrorbay.backend.pojo.Error;
+import org.qerrorbay.backend.pojo.ErrorReturn;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.View;
@@ -47,7 +48,7 @@ public class ErrorService implements ErrorServiceImpl {
     }
 
     @Override
-    public Error[] getErrorList(String phoneId) {
+    public ErrorReturn[] getErrorList(String phoneId) {
         log.info( "用户获取错题列表: {}", phoneId);
         return errorMapper.getErrorList(phoneId);
     }

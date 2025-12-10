@@ -1,10 +1,11 @@
 package org.qerrorbay.backend.sevice;
 
 import org.qerrorbay.backend.pojo.Error;
+import org.qerrorbay.backend.pojo.ErrorReturn;
 
 public interface ErrorServiceImpl {
 
     void adderror(Error error);
 
-    Error[] getErrorList(String PhoneId);
+    ErrorReturn[] getErrorList(String PhoneId);
 }

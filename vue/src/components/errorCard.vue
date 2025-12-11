@@ -39,7 +39,7 @@
           <div class="flex flex-col justify-between p-5 min-w-0">
             <div>
               <h3 class="text-xl font-semibold text-gray-900">{{ item.title }}</h3>
-              <p class="mt-2 text-sm text-gray-600 truncate">{{ item.desc }}</p>
+              <p class="mt-2 text-sm text-gray-600 truncate">{{ item.description }}</p>
             </div>
           </div>
         </div>

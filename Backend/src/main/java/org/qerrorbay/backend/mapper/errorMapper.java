@@ -33,7 +33,8 @@ public interface errorMapper {
 
     @Select("SELECT title       AS title, " +
             "       description   AS description, " +
-            "       image         AS img, " +   // 数据库字段 image → 属性 img
+            "       image         AS img, " +// 数据库字段 image → 属性 img
+            "       JSON_UNQUOTE(tags)          AS tagsArray,"+
             "       link          AS link " +
             "FROM   errorBook " +
             "WHERE  phoneId = #{phoneId}")

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.View;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 
 @Slf4j
 @Service
@@ -27,6 +28,7 @@ public class ErrorService implements ErrorServiceImpl {
                 ObjectMapper objectMapper = new ObjectMapper();
                 String tagsJson = objectMapper.writeValueAsString(error.getTags());
                 error.setTagsJson(tagsJson); // 设置 tagsJson 字段用于数据库存储
+
             } else {
                 // 如果没有标签，设置为空数组的 JSON
                 error.setTagsJson("[]");
@@ -50,7 +52,28 @@ public class ErrorService implements ErrorServiceImpl {
     @Override
     public ErrorReturn[] getErrorList(String phoneId) {
         log.info( "用户获取错题列表: {}", phoneId);
-        return errorMapper.getErrorList(phoneId);
+        ErrorReturn [] errorReturns = errorMapper.getErrorList(phoneId);
+        // 将 tagsArray 字符串切割转换为数组，赋值给 tags
+       // 使用 ObjectMapper 反序列化 tagsArray 字符串为 String[]
+        for (ErrorReturn errorReturn : errorReturns){
+            ObjectMapper objectMapper = new ObjectMapper();
+            try {
+                if (errorReturn.getTagsArray() != null) {
+                    String[] tags = objectMapper.readValue(errorReturn.getTagsArray(), String[].class);
+                    errorReturn.setTags(tags);
+                } else {
+                    errorReturn.setTags(new String[0]); // 默认空数组
+                }
+            } catch (Exception e) {
+                log.error("解析 tags 失败", e);
+                errorReturn.setTags(new String[0]); // 出错时设为空数组
+            }
+            errorReturn.setTagsArray(null);
+        }
+        log.info("用户获取错题列表成功: {}", errorReturns);
+
+
+        return errorReturns ;
     }
 }
 

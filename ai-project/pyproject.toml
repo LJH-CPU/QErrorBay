@@ -6,4 +6,5 @@ dependencies = [
     "jinja2",
     "langchain[deepseek,community]",
     "langchain-openai",
+    "ddgs",
 ]

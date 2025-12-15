@@ -3,10 +3,13 @@ from langchain.agents import create_agent
 from langchain_deepseek import ChatDeepSeek
 import requests
 from langchain.tools import tool
+from langchain_core.runnables import RunnableConfig
+
 # from langchain_community.utilities import SQLDatabase
 from langchain_community.tools import DuckDuckGoSearchRun
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.messages import HumanMessage  # 只需这一行新增导入
+from langgraph.checkpoint.memory import MemorySaver  # 内存checkpointer
 
 # 设置环境变量（推荐方式）
 os.environ["DEEPSEEK_API_KEY"] = "sk-768d606015cc4d43a7846ede3c34ba0d"
@@ -17,6 +20,11 @@ os.environ["DEEPSEEK_API_KEY"] = "sk-768d606015cc4d43a7846ede3c34ba0d"
 # )
 
 HE_KEY = "db500f3933c945298e1503a182fbc1be"
+
+checkpointer = MemorySaver()  # 持久化对话状态(短期记忆)
+
+config :RunnableConfig= {"configurable": {"thread_id": "user_session_1"} }
+
 # 创建大模型 - 方式1：使用环境变量
 llm = ChatDeepSeek(model="deepseek-chat", streaming=True)  # 必须设置为 True
 
@@ -57,6 +65,7 @@ agent = create_agent(
     model=llm,
     tools=[get_weather, online_search],
     system_prompt=system_prompt_text,
+    checkpointer=checkpointer,
 )
 
 # 流式输出
@@ -71,10 +80,10 @@ agent = create_agent(
 # query = "泰勒公式是什么，请联网搜索"
 
 # 用户输入问题
-query = input()
 
-# 流式输出答案
-for chunk in agent.stream({"messages": [HumanMessage(content=query)]}, stream_mode="values"):
-    last_message = chunk["messages"][-1]
-    if hasattr(last_message, "content") and last_message.content:
-        print(last_message.content, end="", flush=True)
+while query := input():
+    # 流式输出答案
+    for chunk in agent.stream({"messages": [HumanMessage(content=query)]}, config,stream_mode="values"):
+        last_message = chunk["messages"][-1]
+        if hasattr(last_message, "content") and last_message.content:
+            print(last_message.content, end="", flush=True)

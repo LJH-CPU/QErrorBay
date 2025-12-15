@@ -68,7 +68,12 @@ agent = create_agent(
 
 
 # 消息列表对话
-query = "泰勒公式是什么"
+# query = "泰勒公式是什么，请联网搜索"
+
+# 用户输入问题
+query = input()
+
+# 流式输出答案
 for chunk in agent.stream({"messages": [HumanMessage(content=query)]}, stream_mode="values"):
     last_message = chunk["messages"][-1]
     if hasattr(last_message, "content") and last_message.content:

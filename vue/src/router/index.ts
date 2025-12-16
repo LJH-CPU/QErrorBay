@@ -34,6 +34,11 @@ const routes: RouteRecordRaw[] = [
     name: "ReviewPlan",
     component: ReviewPlan,
   },
+  {
+    path: "/error-question",
+    name: "ErrorQuestion", // 跟模板里 name 保持一致
+    component: () => import("@/pages/errrorQuestion.vue"),
+  },
 ];
 
 const router = createRouter({

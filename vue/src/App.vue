@@ -15,7 +15,8 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import PageTabber from "./components/pageTabber.vue";
-import PageHead from "./components/pageHead.vue";
+// App.vue
+import PageHead from "./components/PageHead.vue";
 
 export default defineComponent({
   name: "App",

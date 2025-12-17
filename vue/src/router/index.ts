@@ -7,7 +7,7 @@ const PageIndex = () => import("@/pages/pageIndex.vue");
 const ErrorBook = () => import("@/pages/errorBook.vue");
 const Statistics = () => import("@/pages/errorStatistics.vue");
 const ReviewPlan = () => import("@/pages/reviewPlan.vue");
-
+const ErrorQuestion= () => import("@/pages/errorQuestion.vue");
 
 const routes: RouteRecordRaw[] = [
   {
@@ -35,6 +35,15 @@ const routes: RouteRecordRaw[] = [
     name: "ReviewPlan",
     component: ReviewPlan,
   },
+  {
+    path: '/errorBook/:id(\\d+)', // 使用正则表达式确保 id 是数字
+    name: 'errorQuestion', // 保持路由名称一致
+    component: ErrorQuestion,
+    props: (route) => ({
+      id: Number(route.params.id) // 将 id 转换为数字类型
+    }
+    )
+  }
 
 ];
 

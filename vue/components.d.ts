@@ -27,6 +27,7 @@ declare module 'vue' {
     ElLink: typeof import('element-plus/es')['ElLink']
     ElOption: typeof import('element-plus/es')['ElOption']
     ElSelect: typeof import('element-plus/es')['ElSelect']
+    ElTag: typeof import('element-plus/es')['ElTag']
     ElUpload: typeof import('element-plus/es')['ElUpload']
     ErrorCard: typeof import('./src/components/errorCard.vue')['default']
     ErrorCardHead: typeof import('./src/components/errorCardHead.vue')['default']

@@ -50,6 +50,9 @@ import StatisticsCard from './statisticsCard.vue';
 import StatisticsHead from './statisticsHead.vue';
 import TagBarChart from "./TagBarChart.vue";
 // 可在此处添加 TypeScript 类型定义和业务逻辑
+
+//编写数据库请求
+
 </script>
 
 <style scoped>

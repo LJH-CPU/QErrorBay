@@ -46,15 +46,12 @@
         <div class="ml-auto flex w-3/5 flex-row-reverse items-start gap-4 mt-6 mb-6">
           <div class="flex flex-none w-1/6">
             <slot name="footer" :item="item">
-              <a
-                :href="item.link || 'javascript:;'"
-                @click="item.link || $emit('showDetail', item)"
-
-                
+              <button
+                @click="gotoErrorQuestion(item)"
                 class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700"
               >
                 查看详情
-              </a>
+              </button>
             </slot>
           </div>
           <div class="flex flex-none w-1/6 items-center justify-center">
@@ -118,7 +115,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import type { CardItem } from "@/types";
+import { useRouter } from "vue-router";
 
+const router = useRouter(); // 这一行必须存在，并且用于获取路由实例
 const props = defineProps<{
   list: CardItem[];
 }>();
@@ -153,4 +152,16 @@ const pages = computed<(number | "...")[]>(() => {
 
 /* 5. 切换每页条数后回到第一页 */
 watch(pageSize, () => (current.value = 1));
+
+/* 6. 跳转到错题详情页 */
+const gotoErrorQuestion = (item: CardItem) => {
+  // 这里你可以根据 item 的数据决定如何跳转
+  // 例如，传递错题 ID 作为参数
+  router.push({
+    name: 'errorQuestion', // 路由名称
+    params: {
+      id: item.id // 传递错题 ID
+    }
+  });
+}
 </script>

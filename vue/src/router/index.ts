@@ -8,6 +8,7 @@ const ErrorBook = () => import("@/pages/errorBook.vue");
 const Statistics = () => import("@/pages/errorStatistics.vue");
 const ReviewPlan = () => import("@/pages/reviewPlan.vue");
 
+
 const routes: RouteRecordRaw[] = [
   {
     path: "/",
@@ -34,11 +35,7 @@ const routes: RouteRecordRaw[] = [
     name: "ReviewPlan",
     component: ReviewPlan,
   },
-  {
-    path: "/error-question",
-    name: "ErrorQuestion", // 跟模板里 name 保持一致
-    component: () => import("@/pages/errrorQuestion.vue"),
-  },
+
 ];
 
 const router = createRouter({

@@ -18,20 +18,24 @@
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="relative group">
-                <img 
-                  src="https://via.placeholder.com/400x300/3B82F6/FFFFFF?text=Question+Image" 
+                <img
+                  src="https://via.placeholder.com/400x300/3B82F6/FFFFFF?text=Question+Image"
                   alt="题目图片"
                   class="w-full h-48 object-cover rounded-lg shadow-md transition-transform group-hover:scale-105"
                 />
-                <div class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all rounded-lg"></div>
+                <div
+                  class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all rounded-lg"
+                ></div>
               </div>
               <div class="relative group">
-                <img 
-                  src="https://via.placeholder.com/400x300/60A5FA/FFFFFF?text=Solution+Image" 
+                <img
+                  src="https://via.placeholder.com/400x300/60A5FA/FFFFFF?text=Solution+Image"
                   alt="解析图片"
                   class="w-full h-48 object-cover rounded-lg shadow-md transition-transform group-hover:scale-105"
                 />
-                <div class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all rounded-lg"></div>
+                <div
+                  class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all rounded-lg"
+                ></div>
               </div>
             </div>
           </div>
@@ -57,14 +61,20 @@
             <div class="bg-white rounded-lg p-4 shadow-inner">
               <div class="space-y-3">
                 <div class="flex items-start">
-                  <span class="inline-block w-6 h-6 bg-blue-600 text-white rounded-full text-sm flex items-center justify-center mr-3 mt-0.5">1</span>
+                  <span
+                    class="inline-block w-6 h-6 bg-blue-600 text-white rounded-full text-sm flex items-center justify-center mr-3 mt-0.5"
+                    >1</span
+                  >
                   <div>
                     <p class="font-medium text-blue-900">最大值：f(4) = 3</p>
                     <p class="text-sm text-blue-600 mt-1">当 x = 4 时取得最大值</p>
                   </div>
                 </div>
                 <div class="flex items-start">
-                  <span class="inline-block w-6 h-6 bg-blue-600 text-white rounded-full text-sm flex items-center justify-center mr-3 mt-0.5">2</span>
+                  <span
+                    class="inline-block w-6 h-6 bg-blue-600 text-white rounded-full text-sm flex items-center justify-center mr-3 mt-0.5"
+                    >2</span
+                  >
                   <div>
                     <p class="font-medium text-blue-900">最小值：f(2) = -1</p>
                     <p class="text-sm text-blue-600 mt-1">当 x = 2 时取得最小值</p>
@@ -81,7 +91,7 @@
               草稿区域
             </h3>
             <div class="min-h-[200px] bg-blue-50 rounded-lg p-4">
-              <textarea 
+              <textarea
                 v-model="draftContent"
                 placeholder="在这里写下你的解题思路..."
                 class="w-full h-48 bg-transparent border-none outline-none resize-none text-gray-700 placeholder-blue-400"
@@ -101,8 +111,12 @@
           <div class="bg-blue-50 rounded-lg p-4">
             <div class="text-sm text-blue-600 mb-1">标签</div>
             <div class="flex flex-wrap gap-2">
-              <el-tag type="primary" class="bg-blue-600 text-white border-blue-600">二次函数</el-tag>
-              <el-tag type="primary" class="bg-blue-100 text-blue-800 border-blue-200">最值问题</el-tag>
+              <el-tag type="primary" class="bg-blue-600 text-white border-blue-600"
+                >二次函数</el-tag
+              >
+              <el-tag type="primary" class="bg-blue-100 text-blue-800 border-blue-200"
+                >最值问题</el-tag
+              >
             </div>
           </div>
           <div class="bg-blue-50 rounded-lg p-4">
@@ -126,22 +140,15 @@
           <el-icon class="text-2xl mr-3"><ChatLineRound /></el-icon>
           <h3 class="text-lg font-semibold">AI 助手</h3>
         </div>
-        <p class="text-blue-100 mb-4">
-          对这道题目有疑问？让我来帮助你理解解题思路和方法。
-        </p>
+        <p class="text-blue-100 mb-4">对这道题目有疑问？让我来帮助你理解解题思路和方法。</p>
         <div class="flex gap-3">
-          <el-input
-            v-model="aiQuestion"
-            placeholder="输入你的问题..."
-            class="flex-1"
-            size="large"
-          >
+          <el-input v-model="aiQuestion" placeholder="输入你的问题..." class="flex-1" size="large">
             <template #prefix>
               <el-icon><QuestionFilled /></el-icon>
             </template>
           </el-input>
-          <el-button 
-            type="primary" 
+          <el-button
+            type="primary"
             size="large"
             class="bg-white text-blue-600 border-white hover:bg-blue-50"
             @click="askAI"
@@ -155,7 +162,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from "vue";
 import {
   Picture,
   Document,
@@ -163,59 +170,18 @@ import {
   EditPen,
   InfoFilled,
   ChatLineRound,
-  QuestionFilled
-} from '@element-plus/icons-vue'
+  QuestionFilled,
+} from "@element-plus/icons-vue";
 
-const draftContent = ref('')
-const aiQuestion = ref('')
+const draftContent = ref("");
+const aiQuestion = ref("");
 
 const askAI = () => {
   if (aiQuestion.value.trim()) {
     // 这里可以添加调用 AI API 的逻辑
-    console.log('询问 AI:', aiQuestion.value)
+    console.log("询问 AI:", aiQuestion.value);
     // 清空输入框
-    aiQuestion.value = ''
+    aiQuestion.value = "";
   }
-}
+};
 </script>
-
-<style scoped>
-/* 自定义 Element Plus 样式 */
-:deep(.el-tag) {
-  border-radius: 9999px;
-}
-
-:deep(.el-input__wrapper) {
-  background: rgba(255, 255, 255, 0.9);
-  border: none;
-  border-radius: 12px;
-}
-
-:deep(.el-input__wrapper:hover) {
-  background: white;
-}
-
-:deep(.el-button) {
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-/* 滚动条样式 */
-textarea::-webkit-scrollbar {
-  width: 6px;
-}
-
-textarea::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-radius: 3px;
-}
-
-textarea::-webkit-scrollbar-thumb {
-  background: #3b82f6;
-  border-radius: 3px;
-}
-
-textarea::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
-}
-</style>

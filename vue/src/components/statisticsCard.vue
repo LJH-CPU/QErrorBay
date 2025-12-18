@@ -5,7 +5,7 @@
     <!-- 第一个卡片 -->
     <div class="flex bg-white p-4 rounded shadow">
       <div class="flex flex-col items-start">
-        <h2 class="text-lg font-semibold text-gray-700">活动收入</h2>
+        <h2 class="text-lg font-semibold text-gray-700">错题总数</h2>
         <p class="text-2xl font-bold text-gray-900">¥3,265.63</p>
       </div>
       <div class="flex flex-row-reverse flex-auto justify-center">
@@ -16,7 +16,7 @@
     <!-- 第二个卡片 -->
     <div class="flex bg-white p-4 rounded shadow">
       <div class="flex flex-col items-start">
-        <h2 class="text-lg font-semibold text-gray-700">活动收入</h2>
+        <h2 class="text-lg font-semibold text-gray-700">错题完成数</h2>
         <p class="text-2xl font-bold text-gray-900">¥3,265.63</p>
       </div>
       <div class="flex flex-row-reverse flex-auto justify-center">
@@ -27,7 +27,7 @@
     <!-- 第三个卡片 -->
     <div class="flex bg-white p-4 rounded shadow">
       <div class="flex flex-col items-start">
-        <h2 class="text-lg font-semibold text-gray-700">活动收入</h2>
+        <h2 class="text-lg font-semibold text-gray-700">今日完成错题</h2>
         <p class="text-2xl font-bold text-gray-900">¥3,265.63</p>
       </div>
       <div class="flex flex-row-reverse flex-auto justify-center">

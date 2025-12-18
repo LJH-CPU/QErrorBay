@@ -31,17 +31,22 @@
 </template>
 
 <script setup lang="ts">
+import { getErrorStatistics } from '@/api/errorStatistics';
 import StatisticsCard from '@/components/statisticsCard.vue';
 import StatisticsHead from '@/components/statisticsHead.vue';
 import TagBarChart from "@/components/TagBarChart.vue";
+import type { Statistics } from '@/types/statistics';
+import { onMounted } from 'vue';
+import { ref } from 'vue';
 // 可在此处添加 TypeScript 类型定义和业务逻辑
 
 //编写数据库请求
-// onMounted(async () => {
-//   errorlist.value = await getErrorPage();
-// });
 
+const data = ref<Statistics>();
 
+onMounted(async () => {
+  data.value = await getErrorStatistics();
+});
 </script>
 
 <style scoped>

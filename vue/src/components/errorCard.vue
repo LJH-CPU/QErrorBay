@@ -148,7 +148,7 @@ const pages = computed<(number | "...")[]>(() => {
   if (cur <= 4) return [1, 2, 3, 4, 5, "...", total];
   if (cur >= total - 3) return [1, "...", total - 4, total - 3, total - 2, total - 1, total];
   return [1, "...", cur - 1, cur, cur + 1, "...", total];
-});
+});``
 
 /* 5. 切换每页条数后回到第一页 */
 watch(pageSize, () => (current.value = 1));

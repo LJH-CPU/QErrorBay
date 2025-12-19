@@ -3,8 +3,7 @@
     <!-- 时间栏 -->
     <StatisticsHead />
 
-    <StatisticsCard />
-
+    <StatisticsCard :statistics="data" />
   </div>
 
   <div class="grid grid-cols-4 gap-6 mb-6">
@@ -25,30 +24,33 @@
     <!-- 历史趋势卡片 -->
     <div class="bg-white p-4 rounded shadow col-span-3">
       <TagBarChart />
-      </div>
+    </div>
   </div>
-
 </template>
 
 <script setup lang="ts">
-import { getErrorStatistics } from '@/api/errorStatistics';
-import StatisticsCard from '@/components/statisticsCard.vue';
-import StatisticsHead from '@/components/statisticsHead.vue';
+import { getErrorStatistics } from "@/api/errorStatistics";
+import StatisticsCard from "@/components/statisticsCard.vue";
+import StatisticsHead from "@/components/statisticsHead.vue";
 import TagBarChart from "@/components/TagBarChart.vue";
-import type { Statistics } from '@/types/statistics';
-import { onMounted } from 'vue';
-import { ref } from 'vue';
+import type { Statistics } from "@/types/statistics";
+import { onMounted } from "vue";
+import { ref } from "vue";
 // 可在此处添加 TypeScript 类型定义和业务逻辑
 
 //编写数据库请求
 
-const data = ref<Statistics>();
+const data = ref<Statistics>({
+  errorNumber: 0,
+  errorCompletion: 0,
+  todayError: 0,
+  fakeData: []
+});
+
 
 onMounted(async () => {
   data.value = await getErrorStatistics();
 });
 </script>
 
-<style scoped>
-/* 可根据需要添加局部样式 */
-</style>
+<style scoped></style>

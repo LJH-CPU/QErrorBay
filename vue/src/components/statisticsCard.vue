@@ -7,7 +7,8 @@
         <p class="text-2xl font-bold text-gray-900">{{ statistics.errorNumber }}</p>
       </div>
       <div class="flex flex-row-reverse flex-auto justify-center">
-        <RingCircle :percent="72" color-class="stroke-emerald-500" />
+        <!-- <RingCircle :percent="totalPercent" color-class="stroke-emerald-500" /> -->
+        <RingCircle :percent="100" color-class="stroke-emerald-500" />
       </div>
     </div>
 
@@ -18,7 +19,7 @@
         <p class="text-2xl font-bold text-gray-900">{{ statistics.errorCompletion }}</p>
       </div>
       <div class="flex flex-row-reverse flex-auto justify-center">
-        <RingCircle :percent="45" color-class="stroke-amber-500" />
+        <RingCircle :percent="totalPercent" color-class="stroke-amber-500" />
       </div>
     </div>
 
@@ -29,19 +30,30 @@
         <p class="text-2xl font-bold text-gray-900">{{ statistics.todayError }}</p>
       </div>
       <div class="flex flex-row-reverse flex-auto justify-center">
-        <RingCircle :percent="90" color-class="stroke-rose-500" />
+        <RingCircle :percent="todayPercent" color-class="stroke-rose-500" />
       </div>
     </div>
   </div>
 </template>
-
 <script setup lang="ts">
 import RingCircle from "@/components/RingCircle.vue";
-import type { Statistics } from '@/types/statistics'
+import type { Statistics } from "@/types/statistics";
+import { computed } from "vue";
 
 const props = defineProps<{
-  statistics: Statistics
-}>()
+  statistics: Statistics;
+}>();
 
+/* 计算百分比（0~100） */
+const totalPercent = computed(() =>
+  props.statistics.errorNumber === 0
+    ? 0
+    : Math.round((props.statistics.errorCompletion / props.statistics.errorNumber) * 100)
+);
 
+const todayPercent = computed(() =>
+  props.statistics.errorNumber === 0
+    ? 0
+    : Math.round((props.statistics.todayError / props.statistics.errorNumber) * 100)
+);
 </script>

@@ -3,7 +3,7 @@
     <!-- 时间栏 -->
     <StatisticsHead />
 
-    <StatisticsCard :statistics="data" />
+    <StatisticsCard v-if="data" :statistics="data" />
   </div>
 
   <div class="grid grid-cols-4 gap-6 mb-6">
@@ -44,9 +44,8 @@ const data = ref<Statistics>({
   errorNumber: 0,
   errorCompletion: 0,
   todayError: 0,
-  fakeData: []
+  fakeData: [],
 });
-
 
 onMounted(async () => {
   data.value = await getErrorStatistics();

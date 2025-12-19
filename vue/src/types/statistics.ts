@@ -1,9 +1,6 @@
-import type { List } from "echarts";
-
 export interface Statistics {
   errorNumber: number;
   errorCompletion: number;
   todayError: number;
-  fakeData: List;
-
+  fakeData: { tag: string; count: number }[]; // 加 [] 表示数组
 }

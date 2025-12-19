@@ -3,7 +3,7 @@
     <!-- 时间栏 -->
     <StatisticsHead />
 
-    <StatisticsCard v-if="data" :statistics="data" />
+    <StatisticsCard :statistics="data" />
   </div>
 
   <div class="grid grid-cols-4 gap-6 mb-6">
@@ -23,7 +23,7 @@
 
     <!-- 历史趋势卡片 -->
     <div class="bg-white p-4 rounded shadow col-span-3">
-      <TagBarChart />
+      <TagBarChart :statistics="data" />
     </div>
   </div>
 </template>
@@ -44,8 +44,9 @@ const data = ref<Statistics>({
   errorNumber: 0,
   errorCompletion: 0,
   todayError: 0,
-  fakeData: [],
+  fakeData: []
 });
+
 
 onMounted(async () => {
   data.value = await getErrorStatistics();

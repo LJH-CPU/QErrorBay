@@ -148,20 +148,20 @@ const pages = computed<(number | "...")[]>(() => {
   if (cur <= 4) return [1, 2, 3, 4, 5, "...", total];
   if (cur >= total - 3) return [1, "...", total - 4, total - 3, total - 2, total - 1, total];
   return [1, "...", cur - 1, cur, cur + 1, "...", total];
-});``
+});
+``;
 
 /* 5. 切换每页条数后回到第一页 */
 watch(pageSize, () => (current.value = 1));
 
 /* 6. 跳转到错题详情页 */
 const gotoErrorQuestion = (item: CardItem) => {
-  // 这里你可以根据 item 的数据决定如何跳转
-  // 例如，传递错题 ID 作为参数
+  // ① 脱敏成 Plain Object  ② 再塞 state
+  const plain = JSON.parse(JSON.stringify(item));
   router.push({
-    name: 'errorQuestion', // 路由名称
-    params: {
-      id: item.id // 传递错题 ID
-    }
+    name: "errorQuestion",
+    params: { id: item.id },
+    state: { errorDetail: plain },
   });
-}
+};
 </script>

@@ -32,7 +32,8 @@ public interface errorMapper {
     void updateLink(@Param("id") Long id);
 
 
-    @Select("SELECT title       AS title, " +
+    @Select("SELECT id            as id,          "+
+            "       title         AS title, " +
             "       description   AS description, " +
             "       image         AS img, " +// 数据库字段 image → 属性 img
             "       JSON_UNQUOTE(tags)          AS tagsArray,"+

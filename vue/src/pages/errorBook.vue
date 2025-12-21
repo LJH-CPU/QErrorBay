@@ -24,5 +24,6 @@ const errorlist = ref<CardItem[]>([]);
 
 onMounted(async () => {
   errorlist.value = await getErrorPage();
+  console.log('errorlist data:', errorlist.value);
 });
 </script>

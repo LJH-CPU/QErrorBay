@@ -207,6 +207,9 @@ const aiQuestion = ref("");
 /* ------- 生命周期 ------- */
 onMounted(async () => {
   // 刷新后 state 会消失，这里兜底再请求
+  console.log('Route params:', route.params);
+  console.log('Route params.id:', route.params.id);
+  console.log('Number(route.params.id):', Number(route.params.id));
   if (!errorDetail.value) {
     try {
       errorDetail.value = await getErrorDetail(Number(route.params.id));

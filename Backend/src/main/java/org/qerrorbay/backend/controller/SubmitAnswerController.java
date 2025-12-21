@@ -9,6 +9,7 @@ import org.qerrorbay.backend.sevice.SubmitAnswerServiceImpl;
 import org.qerrorbay.backend.util.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,14 +21,15 @@ public class SubmitAnswerController{
     @Autowired
     private SubmitAnswerServiceImpl submitAnswerService; //调用接口
     @PostMapping("/getAnswer")
-    public Result getAnswer(@RequestParam int id,
-                            @RequestParam String userAnswer,
-                            @RequestParam String solution,
+    public Result getAnswer(@RequestBody SubmitAnswer dto,
                             HttpServletRequest request ) {
         String jwt = request.getHeader("Authorization");
         Claims claims = JwtUtils.parseJWT(jwt);
         String phoneId = (String) claims.get("id");
         SubmitAnswer submitAnswer = new SubmitAnswer();
+        int id = dto.getId();
+        String userAnswer = dto.getUserAnswer();
+        String solution = dto.getSolution();
         submitAnswer.setId(id);
         submitAnswer.setUserAnswer(userAnswer);
         submitAnswer.setSolution(solution);

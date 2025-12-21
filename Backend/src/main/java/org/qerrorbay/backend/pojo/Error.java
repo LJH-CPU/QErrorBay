@@ -21,4 +21,5 @@ public class Error {
     private String id;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private int number;
 }

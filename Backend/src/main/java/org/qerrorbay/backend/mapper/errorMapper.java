@@ -36,9 +36,11 @@ public interface errorMapper {
     @Select("SELECT id            as id,          "+
             "       title         AS title, " +
             "       description   AS description, " +
+            "       answer        AS answer, " +
             "       image         AS img, " +// 数据库字段 image → 属性 img
             "       JSON_UNQUOTE(tags)          AS tagsArray,"+
-            "       link          AS link " +
+            "       link          AS link , " +
+            "       number        AS number " +
             "FROM   errorBook " +
             "WHERE  phoneId = #{phoneId}")
     ErrorReturn[] getErrorList(String phoneId);

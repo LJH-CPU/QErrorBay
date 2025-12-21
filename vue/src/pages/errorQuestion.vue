@@ -88,9 +88,6 @@
 
             <!-- 提交按钮 -->
             <div class="flex justify-end gap-3 mt-6">
-              <!-- <el-button type="primary" size="large" @click="saveDraft" plain>
-                <el-icon><EditPen /></el-icon> 保存草稿
-              </el-button> -->
               <el-button type="primary" size="large" @click="submitAnswer">
                 <el-icon><Edit /></el-icon> 提交答案
               </el-button>
@@ -171,7 +168,6 @@ import {
   Picture,
   Document,
   Edit,
-  EditPen,
   InfoFilled,
   ChatLineRound,
   QuestionFilled,
@@ -229,23 +225,6 @@ const askAI = () => {
   }
 };
 
-// /* ------- 保存草稿 ------- */
-// const saveDraft = () => {
-//   if (!form.value.userAnswer.trim() && !form.value.solution.trim()) {
-//     ElMessage.warning("没有可保存的内容");
-//     return;
-//   }
-
-//   try {
-//     // 这里可以添加实际的保存草稿接口调用
-//     // await saveDraftToBackend(form.value, errorDetail.value?.id);
-
-//     ElMessage.success("草稿保存成功");
-//   } catch (error) {
-//     console.error("保存草稿失败:", error);
-//     ElMessage.error("保存失败，请稍后重试");
-//   }
-// };
 
 /* ------- 提交答案 ------- */
 const submitAnswer = async () => {

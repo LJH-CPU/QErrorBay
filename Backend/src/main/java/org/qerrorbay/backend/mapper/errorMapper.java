@@ -4,6 +4,7 @@ package org.qerrorbay.backend.mapper;
 import org.apache.ibatis.annotations.*;
 import org.qerrorbay.backend.pojo.Error;
 import org.qerrorbay.backend.pojo.ErrorReturn;
+import org.qerrorbay.backend.pojo.SubmitAnswer;
 
 import java.time.LocalDateTime;
 import java.util.List;

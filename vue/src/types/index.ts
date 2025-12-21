@@ -3,6 +3,7 @@ export interface CardItem {
   id: number | string;
   title: string;
   description: string;
+  answer: String;
   img?: string;
   finishCount?: number;
   tags?: string[];

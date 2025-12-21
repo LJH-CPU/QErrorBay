@@ -33,6 +33,10 @@
           <el-input v-model="form.desc" type="textarea" :rows="4" placeholder="请输入题目内容" />
         </el-form-item>
 
+        <el-form-item label="错题答案" prop="answer">
+          <el-input v-model="form.answer" type="textarea" :rows="4" placeholder="错题答案" />
+        </el-form-item>
+
         <el-form-item label="错题标签">
           <el-select
             v-model="form.tags"
@@ -110,6 +114,7 @@ const loading = ref(false);
 const form = reactive({
   title: "",
   desc: "",
+  answer: "",
   tags: [] as string[],
 });
 
@@ -119,6 +124,7 @@ const imageFile = ref<File | null>(null);
 const rules = {
   title: [{ required: true, message: "请输入错题标题", trigger: "blur" }],
   desc: [{ required: true, message: "请输入错题内容", trigger: "blur" }],
+  answer: [{ required: true, message: "请输入错题答案", trigger: "blur" }],
 };
 
 // 文件改变事件（当用户上传照片就调用此函数，照片的值赋值给imageFile）
@@ -178,6 +184,7 @@ function handleClose(done?: () => void) {
 function resetForm() {
   form.title = "";
   form.desc = "";
+  form.answer = "";
   form.tags = [];
   imageFile.value = null;
   if (uploadRef.value) {
@@ -209,6 +216,7 @@ async function submit() {
     // 添加文本字段
     formData.append("title", form.title);
     formData.append("desc", form.desc);
+    formData.append("answer", form.answer);
 
     // 将标签数组转换为 JSON 字符串
     if (form.tags.length > 0) {

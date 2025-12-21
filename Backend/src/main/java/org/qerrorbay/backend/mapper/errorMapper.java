@@ -13,12 +13,13 @@ import java.util.List;
 public interface errorMapper {
     // 给数据库插入数据
     @Insert("INSERT INTO errorBook " +
-            "(title, description, image, tags, phoneId,created_at) " +
+            "(title, description, answer,image, tags, phoneId,created_at) " +
             "VALUES " +
-            "(#{title}, #{description}, #{imgUrl}, #{tagsJson}, #{phoneId},#{created_at})")
+            "(#{title}, #{description}, #{answer},#{imgUrl}, #{tagsJson}, #{phoneId},#{created_at})")
     @Options(useGeneratedKeys = true, keyProperty = "error.id")
     void addError(@Param("title")   String title,
                   @Param("description") String description,
+                  @Param("answer")      String answer,
                   @Param("imgUrl")      String imgUrl,
                   @Param("tagsJson")    String tagsJson,   // 传字符串 ["语文"]
                   @Param("phoneId")     String phoneId,

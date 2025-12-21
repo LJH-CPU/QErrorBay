@@ -26,6 +26,7 @@ public class ErrorController {
     @PostMapping("/adderror")
     public Result adderror(@RequestParam String title,
                            @RequestParam String desc,
+                           @RequestParam String answer,
                            @RequestParam(required = false) String tags,
                            @RequestParam("img") MultipartFile img,
                            HttpServletRequest request) {
@@ -50,6 +51,7 @@ public class ErrorController {
             Error error = new Error();
             error.setTitle(title);
             error.setDescription(desc);
+            error.setAnswer(answer);
             error.setImgUrl(fileUrl);
             error.setPhoneId(phoneId);
 

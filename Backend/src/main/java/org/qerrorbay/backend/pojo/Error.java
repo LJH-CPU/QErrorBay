@@ -12,6 +12,7 @@ import java.util.Date;
 public class Error {
     private String title;
     private String description;
+    private String answer;
     private String imgUrl;
     private String[] tags;
     private MultipartFile img;

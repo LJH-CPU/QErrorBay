@@ -45,7 +45,7 @@ public class ErrorService implements ErrorServiceImpl {
         log.info("发给mapper接收到错题信息: {}", error);
 
         // 调用 mapper, 给数据库添加错题
-        errorMapper.addError( error.getTitle(), error.getDescription(), error.getImgUrl(), error.getTagsJson(), error.getPhoneId(),error.getCreatedAt(),error);
+        errorMapper.addError( error.getTitle(), error.getDescription(), error.getAnswer(), error.getImgUrl(), error.getTagsJson(), error.getPhoneId(),error.getCreatedAt(),error);
         errorMapper.updateLink(Long.valueOf(error.getId()));
     }
 

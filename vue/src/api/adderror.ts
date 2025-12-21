@@ -5,7 +5,3 @@ export function adderror(data: FormData) {
   return request.post("/adderror", data);
 }
 
-// /** 注册 */
-// export function register(data: { phoneId: string; password: string; username: string }) {
-//   return request.post("/register", data);
-// }

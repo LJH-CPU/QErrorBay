@@ -47,29 +47,55 @@
             <p class="text-gray-700 leading-relaxed text-lg">{{ errorDetail?.description }}</p>
           </div>
 
-          <!-- 标准答案 -->
-          <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-6 mb-6">
-            <h3 class="text-lg font-semibold text-blue-800 mb-4 flex items-center">
-              <el-icon class="mr-2"><Edit /></el-icon>标准答案
+          <!-- 答题表单 -->
+          <el-form
+            :model="form"
+            :rules="rules"
+            label-width="100px"
+            class="bg-white border-2 border-blue-300 rounded-xl p-6"
+          >
+            <h3 class="text-lg font-semibold text-blue-800 mb-6 flex items-center">
+              <el-icon class="mr-2"><Edit /></el-icon>答题区域
             </h3>
-            <div class="bg-white rounded-lg p-4 shadow-inner">
+
+            <!-- 标准答案显示 -->
+            <div class="mb-6 p-4 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg">
+              <h4 class="text-base font-semibold text-blue-800 mb-2">标准答案：</h4>
               <p class="font-medium text-blue-900">{{ errorDetail?.answer }}</p>
             </div>
-          </div>
 
-          <!-- 草稿区域 -->
-          <div class="bg-white border-2 border-dashed border-blue-300 rounded-xl p-6">
-            <h3 class="text-lg font-semibold text-blue-800 mb-4 flex items-center">
-              <el-icon class="mr-2"><EditPen /></el-icon>草稿区域
-            </h3>
-            <div class="min-h-[200px] bg-blue-50 rounded-lg p-4">
-              <textarea
-                v-model="draftContent"
-                placeholder="在这里写下你的解题思路..."
-                class="w-full h-48 bg-transparent border-none outline-none resize-none text-gray-700 placeholder-blue-400"
-              ></textarea>
+            <!-- 用户答案输入 -->
+            <el-form-item label="你的答案" prop="userAnswer">
+              <el-input
+                v-model="form.userAnswer"
+                type="textarea"
+                :rows="4"
+                placeholder="请输入你的答案..."
+                class="bg-blue-50 rounded-lg"
+              ></el-input>
+            </el-form-item>
+
+            <!-- 解题思路输入 -->
+            <el-form-item label="解题思路" prop="solution">
+              <el-input
+                v-model="form.solution"
+                type="textarea"
+                :rows="6"
+                placeholder="请输入你的解题思路..."
+                class="bg-blue-50 rounded-lg"
+              ></el-input>
+            </el-form-item>
+
+            <!-- 提交按钮 -->
+            <div class="flex justify-end gap-3 mt-6">
+              <!-- <el-button type="primary" size="large" @click="saveDraft" plain>
+                <el-icon><EditPen /></el-icon> 保存草稿
+              </el-button> -->
+              <el-button type="primary" size="large" @click="submitAnswer">
+                <el-icon><Edit /></el-icon> 提交答案
+              </el-button>
             </div>
-          </div>
+          </el-form>
         </div>
       </div>
 
@@ -140,6 +166,7 @@ import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import { getErrorDetail } from "@/api/errorBook";
 import type { CardItem } from "@/types";
+import { ElMessage } from "element-plus";
 import {
   Picture,
   Document,
@@ -149,6 +176,8 @@ import {
   ChatLineRound,
   QuestionFilled,
 } from "@element-plus/icons-vue";
+import { submitAnswerToBackend } from "@/api/subimitAnswer"
+import { type Answer } from "@/types/Answer";
 
 /* ------- 路由 ------- */
 const route = useRoute();
@@ -158,7 +187,25 @@ const route = useRoute();
 const errorDetail = ref<CardItem | null>((history.state.errorDetail as CardItem) ?? null);
 const loading = ref(!errorDetail.value); // 没拿到就显示骨架
 
-const draftContent = ref("");
+// 表单数据
+const form = ref<Answer>({
+  id:errorDetail.value?.id,
+  userAnswer: "",
+  solution: ""
+});
+
+// 表单验证规则
+const rules = {
+  userAnswer: [
+    { required: true, message: "请输入你的答案", trigger: "blur" },
+    { min: 1, max: 500, message: "答案长度在 1 到 500 个字符", trigger: "blur" }
+  ],
+  solution: [
+    { required: false, message: "请输入解题思路", trigger: "blur" },
+    { min: 1, max: 2000, message: "解题思路长度在 1 到 2000 个字符", trigger: "blur" }
+  ]
+};
+
 const aiQuestion = ref("");
 
 /* ------- 生命周期 ------- */
@@ -179,6 +226,45 @@ const askAI = () => {
   if (aiQuestion.value.trim()) {
     console.log("询问 AI:", aiQuestion.value);
     aiQuestion.value = "";
+  }
+};
+
+// /* ------- 保存草稿 ------- */
+// const saveDraft = () => {
+//   if (!form.value.userAnswer.trim() && !form.value.solution.trim()) {
+//     ElMessage.warning("没有可保存的内容");
+//     return;
+//   }
+
+//   try {
+//     // 这里可以添加实际的保存草稿接口调用
+//     // await saveDraftToBackend(form.value, errorDetail.value?.id);
+
+//     ElMessage.success("草稿保存成功");
+//   } catch (error) {
+//     console.error("保存草稿失败:", error);
+//     ElMessage.error("保存失败，请稍后重试");
+//   }
+// };
+
+/* ------- 提交答案 ------- */
+const submitAnswer = async () => {
+  if (!form.value.userAnswer.trim()) {
+    ElMessage.warning("请先输入你的答案");
+    return;
+  }
+
+  try {
+    // 提交答案接口调用
+     await submitAnswerToBackend(form.value);
+
+    ElMessage.success("答案提交成功");
+    // 提交成功清空表单
+    form.value.userAnswer = "";
+    form.value.solution = "";
+  } catch (error) {
+    console.error("提交答案失败:", error);
+    ElMessage.error("提交失败，请稍后重试");
   }
 };
 </script>

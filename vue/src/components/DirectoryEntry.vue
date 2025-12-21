@@ -219,7 +219,7 @@ async function submit() {
     formData.append("img", imageFile.value);
 
     // 发送请求
-    const  data  =(await adderror(formData)) as any ;
+    const data = (await adderror(formData)) as any;
     if (data.code === 1) {
       ElMessage.success("上传成功");
       resetForm();

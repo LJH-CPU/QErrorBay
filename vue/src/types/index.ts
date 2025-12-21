@@ -8,4 +8,6 @@ export interface CardItem {
   finishCount?: number;
   tags?: string[];
   link?: string;
+  number?: number;
+
 }

@@ -117,7 +117,7 @@
           </div>
           <div class="bg-blue-50 rounded-lg p-4">
             <div class="text-sm text-blue-600 mb-1">完成次数</div>
-            <div class="text-2xl font-bold text-blue-800">{{ errorDetail?.finishCount ?? 0 }}</div>
+            <div class="text-2xl font-bold text-blue-800">{{ errorDetail?.number ?? 0 }}</div>
           </div>
           <div class="bg-blue-50 rounded-lg p-4">
             <div class="text-sm text-blue-600 mb-1">添加时间</div>

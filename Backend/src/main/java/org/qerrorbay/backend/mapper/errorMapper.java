@@ -33,14 +33,16 @@ public interface errorMapper {
     void updateLink(@Param("id") Long id);
 
 
-    @Select("SELECT id            as id,          "+
+    @Select("SELECT id            AS id, " +
             "       title         AS title, " +
             "       description   AS description, " +
             "       answer        AS answer, " +
-            "       image         AS img, " +// 数据库字段 image → 属性 img
-            "       JSON_UNQUOTE(tags)          AS tagsArray,"+
-            "       link          AS link , " +
-            "       number        AS number " +
+            "       image         AS img, " +
+            "       JSON_UNQUOTE(tags) AS tagsArray, " +
+            "       link          AS link, " +
+            "       number        AS number, " +
+            "       created_at    AS createdAt, " +
+            "       updated_at    AS updatedAt " +  // ← 这里加空格
             "FROM   errorBook " +
             "WHERE  phoneId = #{phoneId}")
     ErrorReturn[] getErrorList(String phoneId);

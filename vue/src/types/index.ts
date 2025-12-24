@@ -9,5 +9,6 @@ export interface CardItem {
   tags?: string[];
   link?: string;
   number?: number;
-
+  createdAt?: Date;
+  updatedAt?: Date;
 }

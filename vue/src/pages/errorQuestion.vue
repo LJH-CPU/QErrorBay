@@ -126,7 +126,7 @@
           <div class="bg-blue-50 rounded-lg p-4">
             <div class="text-sm text-blue-600 mb-1">上次完成</div>
             <div class="text-sm text-blue-800 font-medium">
-              {{ errorDetail?.lastCompletedAt ?? "" }}
+              {{ errorDetail?.updatedAt ?? "" }}
             </div>
           </div>
         </div>

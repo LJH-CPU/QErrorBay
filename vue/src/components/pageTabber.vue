@@ -1,6 +1,6 @@
 <template>
   <nav
-    class="fixed bottom-0 left-0 right-0 z-50 grid grid-cols-4 bg-white border-t border-gray-200 text-xs text-gray-500"
+    class="fixed bottom-0 left-0 right-0 z-50 grid grid-cols-4 bg-white border-t border-gray-200 text-xs text-gray-500 ml-[320px]"
   >
     <router-link
       to="/home"

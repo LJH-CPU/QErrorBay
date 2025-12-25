@@ -33,6 +33,7 @@ declare module 'vue' {
     ErrorCard: typeof import('./src/components/errorCard.vue')['default']
     ErrorCardHead: typeof import('./src/components/errorCardHead.vue')['default']
     ErrorCardSearchBox: typeof import('./src/components/errorCardSearchBox.vue')['default']
+    Live2DAutoWidget: typeof import('./src/components/Live2DAutoWidget.vue')['default']
     LoginDialog: typeof import('./src/components/LoginDialog.vue')['default']
     PageHead: typeof import('./src/components/PageHead.vue')['default']
     PageTabber: typeof import('./src/components/pageTabber.vue')['default']

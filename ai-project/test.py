@@ -52,11 +52,11 @@ def pdf_read(pdf_doc):
                 if page_text and page_text.strip():
                     text += page_text + "\n"
         except Exception as e:
-            print(f"❌ PDF 读取错误: {e}")
+            print(f"PDF文件 读取错误: {e}")
     return text.strip()
 
 
-# ✅ 自定义 Ollama Embeddings（requests 版，解决 502）
+#  自定义 OllamaEmbeddings（requests 版，解决 502问题）,私人langchain演我
 class OllamaRequestsEmbeddings(Embeddings):
     def __init__(self, model: str = "nomic-embed-text:latest", base_url: str = "http://localhost:11434", timeout: int = 60):
         super().__init__()
@@ -77,21 +77,21 @@ class OllamaRequestsEmbeddings(Embeddings):
 
 
 # 🔄 主流程
-print("🚀 启动智能体 RAG 系统...")
+print(" 启动智能体 RAG 系统...")
 
 # 1. 读取 PDF
 print("\n📄 1. 读取 PDF...")
-pdf_path = "./文本.pdf"
+pdf_path = "./rag_test.pdf"
 if not os.path.exists(pdf_path):
-    print(f"❌ 未找到 {pdf_path}，请确认文件存在")
+    print(f" 未找到 {pdf_path}，请确认文件存在")
     exit(1)
 
 content = pdf_read([pdf_path])
-print(f"✅ PDF 读取完成: {len(content)} 字符")
+print(f" PDF 读取完成: {len(content)} 字符")
 
 # 2. 文档切分
 print("\n✂️ 2. 文档切分...")
-documents = [Document(page_content=content, metadata={"source": "文本.pdf"})]
+documents = [Document(page_content=content, metadata={"source": pdf_path})]
 text_splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100, separators=["\n\n", "\n", ". ", "。", "! ", "？"])
 splits = text_splitter.split_documents(documents)
 print(f"✅ 切分完成: {len(splits)} 个文档块")
@@ -104,7 +104,7 @@ print("✅ 向量存储创建成功！")
 
 # 4. 测试检索
 print("\n🔍 4. 测试检索...")
-test_docs = vectorstore.similarity_search("Docker", k=3)
+test_docs = vectorstore.similarity_search("后端", k=3)
 print("📋 检索结果预览:")
 for i, doc in enumerate(test_docs):
     print(f"   {i+1}. {doc.page_content[:80]}...")
@@ -131,13 +131,23 @@ def online_search(query: str) -> str:
 @tool
 def rag_search(query: str) -> str:
     """搜索PDF文档内容，回答文档相关问题"""
+    print(f"\n🔍 RAG检索查询: {query}")  # 显示查询
+
     docs = vectorstore.similarity_search(query, k=5)
     if not docs:
         return "文档中未找到相关内容"
+
+    # 显示每个检索片段的详细信息
+    print(f"\n📋 检索到 {len(docs)} 个片段:")
     context = []
     for i, doc in enumerate(docs):
+        snippet = doc.page_content.strip()[:200] + "..." if len(doc.page_content) > 200 else doc.page_content
+        print(f"   [{i+1}] 片段 ({len(doc.page_content)}字符): {snippet}")
         context.append(f"[文档{i+1}]: {doc.page_content.strip()}")
-    return "\n\n".join(context)
+
+    result = "\n\n".join(context)
+    print(f"✅ 检索完成，返回给LLM的内容长度: {len(result)}字符")
+    return result
 
 
 # 6. 创建代理

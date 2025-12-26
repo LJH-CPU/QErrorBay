@@ -1,29 +1,32 @@
 import os
+
+# import nest_asyncio
+
+# nest_asyncio.apply()  # 解决异步问题
+
 from typing import List
 from langchain_core.embeddings import Embeddings
-
-os.environ["OLLAMA_USER_AGENT"] = "LangChainApp/1.0"
-
+import requests
+from PyPDF2 import PdfReader
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_core.vectorstores import InMemoryVectorStore  # ✅ 内存版，无云端依赖
 from langchain.agents import create_agent
 from langchain_deepseek import ChatDeepSeek
-import requests
 from langchain.tools import tool
 from langchain_core.runnables import RunnableConfig
 from langchain_community.tools import DuckDuckGoSearchRun
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import MemorySaver
-from PyPDF2 import PdfReader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_core.documents import Document
-from langchain_milvus import Milvus
 
+# 设置环境变量
+os.environ["OLLAMA_USER_AGENT"] = "LangChainApp/1.0"
 os.environ["DEEPSEEK_API_KEY"] = "sk-768d606015cc4d43a7846ede3c34ba0d"
-HE_KEY = "db500f3933c945298e1503a182fbc1be"
 
+# 初始化
 checkpointer = MemorySaver()
 config: RunnableConfig = {"configurable": {"thread_id": "user_session_1"}}
-
 llm = ChatDeepSeek(model="deepseek-chat", streaming=True)
 
 # 读取提示词
@@ -31,22 +34,31 @@ prompt_file_path = "提示词.md"
 try:
     with open(prompt_file_path, "r", encoding="utf-8") as f:
         system_prompt_text = f.read().strip()
+    print("✅ 提示词加载成功")
 except FileNotFoundError:
-    system_prompt_text = "你是一个有用的学习助手。"
+    print(f"⚠️ 未找到 '{prompt_file_path}'，使用默认提示词")
+    system_prompt_text = "你是一个有用的学习助手，擅长解释复杂概念。"
 
 
 def pdf_read(pdf_doc):
+    """PDF 读取函数"""
     text = ""
-    for pdf in pdf_doc:
-        pdf_reader = PdfReader(pdf)
-        for page in pdf_reader.pages:
-            text += page.extract_text()
-    return text
+    for pdf_path in pdf_doc:
+        try:
+            reader = PdfReader(pdf_path)
+            print(f"📖 PDF 页数: {len(reader.pages)}")
+            for i, page in enumerate(reader.pages):
+                page_text = page.extract_text()
+                if page_text and page_text.strip():
+                    text += page_text + "\n"
+        except Exception as e:
+            print(f"❌ PDF 读取错误: {e}")
+    return text.strip()
 
 
-# ✅ 1. 先创建 embeddings 和 vectorstore
+# ✅ 自定义 Ollama Embeddings（requests 版，解决 502）
 class OllamaRequestsEmbeddings(Embeddings):
-    def __init__(self, model: str, base_url: str = "http://172.17.0.2:11434", timeout: int = 120):  # ✅ 修正 IP
+    def __init__(self, model: str = "nomic-embed-text:latest", base_url: str = "http://localhost:11434", timeout: int = 60):
         super().__init__()
         self.model = model.strip()
         self.base_url = base_url.rstrip("/")
@@ -64,61 +76,72 @@ class OllamaRequestsEmbeddings(Embeddings):
         return response.json()["embedding"]
 
 
-print("🧪 创建 embeddings...")
-embeddings = OllamaRequestsEmbeddings(model="nomic-embed-text:latest", base_url="http://localhost:11434")
+# 🔄 主流程
+print("🚀 启动智能体 RAG 系统...")
 
-# 处理文档
-content = pdf_read(["./文本.pdf"])
-documents = [Document(page_content=content)]
-text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=300)
+# 1. 读取 PDF
+print("\n📄 1. 读取 PDF...")
+pdf_path = "./文本.pdf"
+if not os.path.exists(pdf_path):
+    print(f"❌ 未找到 {pdf_path}，请确认文件存在")
+    exit(1)
+
+content = pdf_read([pdf_path])
+print(f"✅ PDF 读取完成: {len(content)} 字符")
+
+# 2. 文档切分
+print("\n✂️ 2. 文档切分...")
+documents = [Document(page_content=content, metadata={"source": "文本.pdf"})]
+text_splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100, separators=["\n\n", "\n", ". ", "。", "! ", "？"])
 splits = text_splitter.split_documents(documents)
+print(f"✅ 切分完成: {len(splits)} 个文档块")
 
-print("🧪 创建 Milvus vectorstore...")
-vectorstore = Milvus.from_documents(
-    documents=splits,
-    collection_name="test",
-    embedding=embeddings,
-    connection_args={
-        "uri": "https://in03-f8578d67383d269.serverless.aws-eu-central-1.cloud.zilliz.com",
-        "user": "db_f8578d67383d269",
-        "password": "Fl2/6l-DTTXQ(K;F",
-        "secure": True,
-        "timeout": 50000,
-        "enable_dynamic_coordinate": True,
-    },
-    drop_old=True,
-    consistency_level="Strong",
-)
+# 3. 创建 Embeddings + VectorStore
+print("\n🔗 3. 创建向量存储...")
+embeddings = OllamaRequestsEmbeddings(model="nomic-embed-text:latest")
+vectorstore = InMemoryVectorStore.from_documents(splits, embeddings)
+print("✅ 向量存储创建成功！")
 
-print("✅ Vectorstore 创建成功！")
+# 4. 测试检索
+print("\n🔍 4. 测试检索...")
+test_docs = vectorstore.similarity_search("Docker", k=3)
+print("📋 检索结果预览:")
+for i, doc in enumerate(test_docs):
+    print(f"   {i+1}. {doc.page_content[:80]}...")
+print("✅ RAG 检索正常！")
 
 
-# ✅ 2. 现在定义工具（vectorstore 已存在）
+# 5. 定义工具
 @tool
 def get_weather(city: str) -> str:
-    """查询天气的工具"""
+    """查询天气"""
     url = f"https://v2.xxapi.cn/api/weather?city={city}&key=470197e122428777"
-    payload = {}
     headers = {"User-Agent": "xiaoxiaoapi/1.0.0"}
-    response = requests.request("GET", url, headers=headers, data=payload)
+    response = requests.get(url, headers=headers)
     return response.text
 
 
 @tool
 def online_search(query: str) -> str:
-    """联网搜索最新信息。使用这个工具回答需要实时数据的查询。"""
+    """联网搜索实时信息"""
     search = DuckDuckGoSearchRun()
     return search.run(query)
 
 
 @tool
 def rag_search(query: str) -> str:
-    """搜索PDF文档内容。用于回答关于文档的问题。"""
-    docs = vectorstore.similarity_search(query, k=3)  # ✅ 现在可以访问了
-    return "\n\n".join([doc.page_content for doc in docs])
+    """搜索PDF文档内容，回答文档相关问题"""
+    docs = vectorstore.similarity_search(query, k=5)
+    if not docs:
+        return "文档中未找到相关内容"
+    context = []
+    for i, doc in enumerate(docs):
+        context.append(f"[文档{i+1}]: {doc.page_content.strip()}")
+    return "\n\n".join(context)
 
 
-# ✅ 3. 创建代理
+# 6. 创建代理
+print("\n🤖 5. 创建智能代理...")
 prompt = ChatPromptTemplate.from_messages([("system", system_prompt_text), ("user", "{input}"), ("placeholder", "{agent_scratchpad}")])
 
 agent = create_agent(
@@ -127,14 +150,27 @@ agent = create_agent(
     system_prompt=system_prompt_text,
     checkpointer=checkpointer,
 )
+print("✅ 智能代理创建成功！")
 
-print("\n🚀 代理启动成功！输入问题（直接回车退出）：")
+print("\n" + "=" * 60)
+print("🚀 RAG 智能代理启动成功！")
+print("💡 可用工具: 天气查询 | 联网搜索 | PDF文档检索")
+print("📝 输入问题（直接回车退出）:")
+print("=" * 60)
 
-# 用户交互
-while query := input("\n您: "):
-    print("AI: ", end="", flush=True)
-    for chunk in agent.stream({"messages": [HumanMessage(content=query)]}, config, stream_mode="values"):
-        last_message = chunk["messages"][-1]
-        if hasattr(last_message, "content") and last_message.content:
-            print(last_message.content, end="", flush=True)
-    print("\n")  # 换行
+# 7. 用户交互
+while query := input("\n🧑 您: "):
+    print("🤖 AI: ", end="", flush=True)
+    try:
+        for chunk in agent.stream({"messages": [HumanMessage(content=query)]}, config, stream_mode="values"):
+            last_message = chunk["messages"][-1]
+            if hasattr(last_message, "content") and last_message.content:
+                print(last_message.content, end="", flush=True)
+        print("\n")  # 换行
+    except KeyboardInterrupt:
+        print("\n👋 再见！")
+        break
+    except Exception as e:
+        print(f"\n❌ 错误: {e}")
+
+print("👋 系统已关闭")

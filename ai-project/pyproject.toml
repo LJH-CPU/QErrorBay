@@ -7,4 +7,8 @@ dependencies = [
     "langchain[deepseek,community]",
     "langchain-openai",
     "ddgs",
+    "PyPDF2",
+    "langchain-ollama",
+    "langchain",
+    "langchain-milvus",
 ]

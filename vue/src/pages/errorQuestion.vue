@@ -9,33 +9,29 @@
           <p class="text-blue-100 mt-1">Question Details</p>
         </div>
 
-        <!-- 图片展示 -->
+        <!-- 图片展示（已支持点击预览） -->
         <div class="p-6">
           <div class="bg-blue-50 rounded-xl p-4 mb-6">
             <h3 class="text-lg font-semibold text-blue-800 mb-3 flex items-center">
               <el-icon class="mr-2"><Picture /></el-icon>题目图片
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div v-if="errorDetail?.img" class="relative group">
-                <img
-                  :src="errorDetail.img"
-                  alt="题目图片"
-                  class="w-full h-48 object-cover rounded-lg shadow-md transition-transform group-hover:scale-105"
-                />
-                <div
-                  class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all rounded-lg"
-                ></div>
-              </div>
-              <div v-if="errorDetail?.solutionImage" class="relative group">
-                <img
-                  :src="errorDetail.solutionImage"
-                  alt="解析图片"
-                  class="w-full h-48 object-cover rounded-lg shadow-md transition-transform group-hover:scale-105"
-                />
-                <div
-                  class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all rounded-lg"
-                ></div>
-              </div>
+              <!-- 题目图 -->
+              <el-image
+                v-if="errorDetail?.img"
+                :src="errorDetail.img"
+                :preview-src-list="previewList"
+                fit="cover"
+                class="w-full h-48 rounded-lg shadow-md cursor-pointer"
+              />
+              <!-- 解析图 -->
+              <el-image
+                v-if="errorDetail?.solutionImage"
+                :src="errorDetail.solutionImage"
+                :preview-src-list="previewList"
+                fit="cover"
+                class="w-full h-48 rounded-lg shadow-md cursor-pointer"
+              />
             </div>
           </div>
 
@@ -159,7 +155,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import { useRoute } from "vue-router";
 import { getErrorDetail } from "@/api/errorBook";
 import type { CardItem } from "@/types";
@@ -172,7 +168,7 @@ import {
   ChatLineRound,
   QuestionFilled,
 } from "@element-plus/icons-vue";
-import { submitAnswerToBackend } from "@/api/subimitAnswer"
+import { submitAnswerToBackend } from "@/api/subimitAnswer";
 import { type Answer } from "@/types/Answer";
 
 /* ------- 路由 ------- */
@@ -183,33 +179,34 @@ const route = useRoute();
 const errorDetail = ref<CardItem | null>((history.state.errorDetail as CardItem) ?? null);
 const loading = ref(!errorDetail.value); // 没拿到就显示骨架
 
+// 计算属性：只保留有值的图
+const previewList = computed(
+  () => [errorDetail.value?.img, errorDetail.value?.solutionImage].filter(Boolean) as string[]
+);
+
 // 表单数据
 const form = ref<Answer>({
-  id:errorDetail.value?.id,
+  id: errorDetail.value?.id,
   userAnswer: "",
-  solution: ""
+  solution: "",
 });
 
 // 表单验证规则
 const rules = {
   userAnswer: [
     { required: true, message: "请输入你的答案", trigger: "blur" },
-    { min: 1, max: 500, message: "答案长度在 1 到 500 个字符", trigger: "blur" }
+    { min: 1, max: 500, message: "答案长度在 1 到 500 个字符", trigger: "blur" },
   ],
   solution: [
     { required: false, message: "请输入解题思路", trigger: "blur" },
-    { min: 1, max: 2000, message: "解题思路长度在 1 到 2000 个字符", trigger: "blur" }
-  ]
+    { min: 1, max: 2000, message: "解题思路长度在 1 到 2000 个字符", trigger: "blur" },
+  ],
 };
 
 const aiQuestion = ref("");
 
 /* ------- 生命周期 ------- */
 onMounted(async () => {
-  // 刷新后 state 会消失，这里兜底再请求
-  console.log('Route params:', route.params);
-  console.log('Route params.id:', route.params.id);
-  console.log('Number(route.params.id):', Number(route.params.id));
   if (!errorDetail.value) {
     try {
       errorDetail.value = await getErrorDetail(Number(route.params.id));
@@ -228,20 +225,15 @@ const askAI = () => {
   }
 };
 
-
 /* ------- 提交答案 ------- */
 const submitAnswer = async () => {
   if (!form.value.userAnswer.trim()) {
     ElMessage.warning("请先输入你的答案");
     return;
   }
-
   try {
-    // 提交答案接口调用
-     await submitAnswerToBackend(form.value);
-
+    await submitAnswerToBackend(form.value);
     ElMessage.success("答案提交成功");
-    // 提交成功清空表单
     form.value.userAnswer = "";
     form.value.solution = "";
   } catch (error) {

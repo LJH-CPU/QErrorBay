@@ -11,4 +11,5 @@ export interface CardItem {
   number?: number;
   createdAt?: Date;
   updatedAt?: Date;
+  solutionImage?: string;
 }

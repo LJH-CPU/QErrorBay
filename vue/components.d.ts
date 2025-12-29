@@ -11,14 +11,12 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    Calendar: typeof import('./src/components/Calendar.vue')['default']
     DirectoryEntry: typeof import('./src/components/DirectoryEntry.vue')['default']
     ElButton: typeof import('element-plus/es')['ElButton']
     ElButtonGroup: typeof import('element-plus/es')['ElButtonGroup']
     ElCalendar: typeof import('element-plus/es')['ElCalendar']
     ElCard: typeof import('element-plus/es')['ElCard']
     ElCheckbox: typeof import('element-plus/es')['ElCheckbox']
-    ElDialog: typeof import('element-plus/es')['ElDialog']
     ElDrawer: typeof import('element-plus/es')['ElDrawer']
     ElForm: typeof import('element-plus/es')['ElForm']
     ElFormItem: typeof import('element-plus/es')['ElFormItem']
@@ -28,14 +26,12 @@ declare module 'vue' {
     ElLink: typeof import('element-plus/es')['ElLink']
     ElOption: typeof import('element-plus/es')['ElOption']
     ElSelect: typeof import('element-plus/es')['ElSelect']
-    ElSkeleton: typeof import('element-plus/es')['ElSkeleton']
     ElTag: typeof import('element-plus/es')['ElTag']
     ElUpload: typeof import('element-plus/es')['ElUpload']
     ErrorCard: typeof import('./src/components/errorCard.vue')['default']
     ErrorCardHead: typeof import('./src/components/errorCardHead.vue')['default']
     ErrorCardSearchBox: typeof import('./src/components/errorCardSearchBox.vue')['default']
     Live2DAutoWidget: typeof import('./src/components/Live2DAutoWidget.vue')['default']
-    LoginDialog: typeof import('./src/components/LoginDialog.vue')['default']
     PageHead: typeof import('./src/components/PageHead.vue')['default']
     PageTabber: typeof import('./src/components/pageTabber.vue')['default']
     PlanCalendar: typeof import('./src/components/planCalendar.vue')['default']
@@ -46,7 +42,6 @@ declare module 'vue' {
     SideBarScroll: typeof import('./src/components/SideBarScroll.vue')['default']
     StatisticsCard: typeof import('./src/components/statisticsCard.vue')['default']
     StatisticsHead: typeof import('./src/components/statisticsHead.vue')['default']
-    StatisticsTest: typeof import('./src/components/statisticsTest.vue')['default']
     TagBarChart: typeof import('./src/components/TagBarChart.vue')['default']
   }
 }

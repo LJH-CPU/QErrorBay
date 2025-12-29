@@ -11,7 +11,7 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOriginPatterns("http://127.0.0.1:5173") // 前端实际地址
+                .allowedOriginPatterns("*")// 前端实际地址
                 .allowedMethods("*")
                 .allowedHeaders("*")   // ← 关键：允许 authorization
                 .allowCredentials(true);

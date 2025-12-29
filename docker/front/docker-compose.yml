@@ -1,0 +1,10 @@
+services:
+  front:
+    image: nginx:latest
+    container_name: front
+    ports:
+      - "80:80"
+    volumes:
+       - ./dist:/usr/share/nginx/html
+    restart: unless-stopped
+

@@ -1,0 +1,10 @@
+services:
+  Backend:
+    image: openjdk:26-ea-17-slim
+    container_name: backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./Backend-0.0.1-SNAPSHOT.jar:/backend.jar
+    restart: unless-stopped
+    command: java -jar backend.jar

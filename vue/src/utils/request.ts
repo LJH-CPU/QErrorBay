@@ -2,7 +2,7 @@
 import axios from "axios";
 // 创建了个人的axios的示例，所以的请求都调用这个。方便后期一键修改
 const request = axios.create({
-  baseURL: "", // 后端地址，按你的实际改。给每个接口都加上这个前缀
+  baseURL: "http://localhost:8080", // 后端地址，按你的实际改。给每个接口都加上这个前缀
   timeout: 10000, // 10 秒超时
   withCredentials: false, // ① 关键：允许携带 cookie
 });

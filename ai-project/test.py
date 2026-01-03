@@ -150,13 +150,32 @@ def rag_search(query: str) -> str:
     return result
 
 
+# ===== 新增：验证工具（复制到rag_search后）=====
+@tool
+def validate_summary(summary: str, docs: str) -> str:
+    """评分总结准确度(只返回0-1数字，如0.85)。输入=总结+文档"""
+    prompt = f"""评估总结对文档准确度(只回复数字0-1):
+
+总结：{summary[:500]}  # 截断避免token超限
+文档：{docs[:1500]}...
+
+准确度:"""
+    try:
+        # ✅ 修复：传消息列表，不是字符串！
+        response = llm.invoke([HumanMessage(content=prompt)])
+        score_text = response.content.strip()  # type: ignore[union-attr]
+        return str(float(score_text))  # "0.75"
+    except:
+        return "0.5"
+
+
 # 6. 创建代理
 print("\n🤖 5. 创建智能代理...")
 prompt = ChatPromptTemplate.from_messages([("system", system_prompt_text), ("user", "{input}"), ("placeholder", "{agent_scratchpad}")])
 
 agent = create_agent(
     model=llm,
-    tools=[get_weather, online_search, rag_search],
+    tools=[get_weather, online_search, rag_search, validate_summary],
     system_prompt=system_prompt_text,
     checkpointer=checkpointer,
 )
@@ -173,7 +192,7 @@ while query := input("\n🧑 您: "):
     print("🤖 AI: ", end="", flush=True)
     try:
         for chunk in agent.stream({"messages": [HumanMessage(content=query)]}, config, stream_mode="values"):
-            last_message = chunk["messages"][-1]
+            last_message = chunk["messages"][-1]  # type: ignore
             if hasattr(last_message, "content") and last_message.content:
                 print(last_message.content, end="", flush=True)
         print("\n")  # 换行

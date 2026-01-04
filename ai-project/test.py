@@ -191,14 +191,11 @@ print("=" * 60)
 while query := input("\n🧑 您: "):
     print("🤖 AI: ", end="", flush=True)
     try:
-        for chunk in agent.stream({"messages": [HumanMessage(content=query)]}, config, stream_mode="values"):
-            last_message = chunk["messages"][-1]  # type: ignore
-            if hasattr(last_message, "content") and last_message.content:
-                print(last_message.content, end="", flush=True)
+        # ✅ 改为 "messages" 模式：逐 token 输出
+        for message_chunk, metadata in agent.stream({"messages": [HumanMessage(content=query)]}, config, stream_mode="messages"):  # 关键变化！
+            if message_chunk.content:  # type: ignore
+                print(message_chunk.content, end="", flush=True)  # type: ignore
         print("\n")  # 换行
-    except KeyboardInterrupt:
-        print("\n👋 再见！")
-        break
     except Exception as e:
         print(f"\n❌ 错误: {e}")
 

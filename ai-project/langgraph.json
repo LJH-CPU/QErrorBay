@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "rag_agent": "./test.py:app"
+  },
+  "env": ".env"
+}

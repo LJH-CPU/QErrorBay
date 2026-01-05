@@ -1,9 +1,7 @@
 import os
 
 # import nest_asyncio
-
 # nest_asyncio.apply()  # 解决异步问题
-
 from typing import List
 from langchain_core.embeddings import Embeddings
 import requests
@@ -177,7 +175,7 @@ agent = create_agent(
     model=llm,
     tools=[get_weather, online_search, rag_search, validate_summary],
     system_prompt=system_prompt_text,
-    checkpointer=checkpointer,
+    # checkpointer=checkpointer,
 )
 print("✅ 智能代理创建成功！")
 
@@ -188,15 +186,20 @@ print("📝 输入问题（直接回车退出）:")
 print("=" * 60)
 
 # 7. 用户交互
-while query := input("\n🧑 您: "):
-    print("🤖 AI: ", end="", flush=True)
-    try:
-        # ✅ 改为 "messages" 模式：逐 token 输出
-        for message_chunk, metadata in agent.stream({"messages": [HumanMessage(content=query)]}, config, stream_mode="messages"):  # 关键变化！
-            if message_chunk.content:  # type: ignore
-                print(message_chunk.content, end="", flush=True)  # type: ignore
-        print("\n")  # 换行
-    except Exception as e:
-        print(f"\n❌ 错误: {e}")
+# while query := input("\n🧑 您: "):
+#     print("🤖 AI: ", end="", flush=True)
+#     try:
+#         # ✅ 改为 "messages" 模式：逐 token 输出
+#         for message_chunk, metadata in agent.stream({"messages": [HumanMessage(content=query)]}, config, stream_mode="messages"):  # 关键变化！
+#             if message_chunk.content:  # type: ignore
+#                 print(message_chunk.content, end="", flush=True)  # type: ignore
+#         print("\n")  # 换行
+#     except Exception as e:
+#         print(f"\n❌ 错误: {e}")
 
-print("👋 系统已关闭")
+# print("👋 系统已关闭")
+
+# 终极封装langgraph：零改动，直接导出
+app = agent  # create_agent 已返回编译图，直接用！
+
+print("\n🎉 LangGraph 封装完成！app = agent 已导出")

@@ -11,4 +11,6 @@ dependencies = [
     "langchain-ollama",
     "langchain",
     "langchain-milvus",
+    "langgraph-cli[inmem]",
+    "langgraph-sdk>=0.2.0",
 ]

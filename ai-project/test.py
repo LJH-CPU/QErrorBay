@@ -110,13 +110,13 @@ print("✅ RAG 检索正常！")
 
 
 # 5. 定义工具
-@tool
-def get_weather(city: str) -> str:
-    """查询天气"""
-    url = f"https://v2.xxapi.cn/api/weather?city={city}&key=470197e122428777"
-    headers = {"User-Agent": "xiaoxiaoapi/1.0.0"}
-    response = requests.get(url, headers=headers)
-    return response.text
+# @tool
+# def get_weather(city: str) -> str:
+#     """查询天气"""
+#     url = f"https://v2.xxapi.cn/api/weather?city={city}&key=470197e122428777"
+#     headers = {"User-Agent": "xiaoxiaoapi/1.0.0"}
+#     response = requests.get(url, headers=headers)
+#     return response.text
 
 
 @tool

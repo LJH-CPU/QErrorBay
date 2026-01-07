@@ -173,7 +173,7 @@ prompt = ChatPromptTemplate.from_messages([("system", system_prompt_text), ("use
 
 agent = create_agent(
     model=llm,
-    tools=[get_weather, online_search, rag_search, validate_summary],
+    tools=[ online_search, rag_search, validate_summary],
     system_prompt=system_prompt_text,
     # checkpointer=checkpointer,
 )

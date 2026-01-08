@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex w-full items-center gap-2 px-4">
+  <div class="relative flex w- items-center gap-2 px-4">
     <!-- 输入框 -->
     <div class="relative flex-1">
       <input
@@ -45,7 +45,6 @@
           </li>
         </ul>
       </transition>
-
     </div>
 
     <!-- 筛选按钮 -->

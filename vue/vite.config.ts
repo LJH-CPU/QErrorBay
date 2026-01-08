@@ -29,6 +29,7 @@ export default defineConfig({
   },
   //配置后端的地址,/api不影响后端的路径
   server: {
+    // host: "",
     host: "127.0.0.1",
     port: 5173,
     // 关键在这里
@@ -41,4 +42,3 @@ export default defineConfig({
     },
   },
 });
-

@@ -1,7 +1,7 @@
 <template>
-  <div class="flex flex-col h-screen bg-gray-50">
+  <div class="flex flex-col bg-gray-50">
     <!-- 消息区 -->
-    <div ref="listEl" class="flex-1 overflow-y-auto p-4 space-y-4">
+    <div ref="listEl" class="flex-1 h-auto overflow-y-auto p-4 space-y-4">
       <div
         v-for="msg in messages"
         :key="msg.id"
@@ -37,7 +37,7 @@
     </div>
 
     <!-- 输入区 -->
-    <div class="border-t bg-white p-4">
+    <div class="border-t bg-slate-50 p-4" style="position: fixed; bottom: 70px; left: 0; right: 0">
       <div class="flex gap-2 max-w-4xl mx-auto">
         <input
           ref="inputRef"
@@ -75,8 +75,10 @@ import { Client } from "@langchain/langgraph-sdk";
 
 // 高亮配置（不变）
 hljs.registerLanguage("javascript", javascript);
-marked.setOptions({
-  highlight: (code, lang) => {
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+(marked.setOptions as any)({
+  highlight(code: string, lang?: string) {
     try {
       return hljs.highlight(code, { language: lang || "plaintext" }).value;
     } catch {
@@ -86,7 +88,6 @@ marked.setOptions({
   langPrefix: "hljs language-",
   breaks: true,
 });
-
 // 接口定义（不变）
 interface Message {
   id: string;
@@ -111,6 +112,7 @@ let abortController: AbortController | null = null;
 // LangGraph配置（不变）
 const client = new Client({
   apiUrl: "http://localhost:2024",
+  // apiUrl: "https://frp-oil.com:50193",
 });
 const ASSISTANT_ID = "rag_agent";
 
@@ -165,8 +167,9 @@ const handleSend = async () => {
     console.log("🚀 开始流式请求...");
 
     /** 【关键修改1】使用 "messages" 模式实现token-by-token流式 */
+    // !!!注意这里修改了源码，原代码没有4个参数的函数，我自己加了一个函数重载。没有第四个参数，ai无法回答到前端
     const stream = await client.runs.stream(
-      null, // 无状态运行
+      null, // 线程ID，如果为null则表示创建一个新的线程 (无状态运行)
       ASSISTANT_ID,
       {
         input: {
@@ -187,6 +190,7 @@ const handleSend = async () => {
       console.log("📦 chunk完整结构:", JSON.stringify(chunk, null, 2));
 
       /** 【关键修改2】正确解析不同模式的chunk结构 */
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       let data: any = null;
 
       // SDK解析的SSE格式：{ event: "values", data: { messages: [...] } }
@@ -215,6 +219,7 @@ const handleSend = async () => {
     }
 
     console.log("🏁 流结束！");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     if (error.name === "AbortError") {
       console.log("⏹️ 用户停止生成");
@@ -256,5 +261,19 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* 样式部分完全不变 */
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
 </style>
